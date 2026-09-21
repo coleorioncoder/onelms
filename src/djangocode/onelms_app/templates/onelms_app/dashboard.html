@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>OneLMS Dashboard</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'onelms_app/style.css' %}">
+        <link rel="stylesheet" href="{% static 'onelms_app/dashboard_style.css' %}">
+    </head>
+    <body>
+        <a href="/">OneLMS</a>
+        <h1>Dashboard</h1>
+        <div id="assignments">
+            <h3>Assignments</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Due Date</th>
+                        <th>Points</th> 
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Example</td>
+                        <td>Some time</td>
+                        <td>100</td>
+                    </tr>
+                    {% for assignment in user_assignments.all %}
+                    <tr>
+                        <td>{{ assignment.name }}</td>
+                        <td>{{ assignment.due_date }}</td>
+                        <td>{{ assignment.points }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+    </body>
+</html>

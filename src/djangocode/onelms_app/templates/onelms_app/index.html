@@ -3,9 +3,12 @@
     <head>
         <meta charset="utf-8">
         <title>OneLMS Home</title>
+        {% load static %}
+        <link rel="stylesheet" href="{% static 'onelms_app/style.css' %}">
     </head>
     <body>
         <h1>Home</h1>
         <p>OneLMS home page provided by django.</p>
+        <a href="/dashboard/">Dashboard</a>
     </body>
 </html>
