@@ -11,7 +11,7 @@ def loginPage(request):
     if request.user.is_authenticated:
         return HttpResponseRedirect("/dashboard")
     else:
-        template = loader.get_template('users/login.html')
+        template = loader.get_template('accounts/login.html')
         return HttpResponse(template.render(request=request))
 
 def signupPage(request):
@@ -26,7 +26,7 @@ def onLogin(request):
         login(request, user)
         return HttpResponseRedirect("/dashboard")
     else:
-        return render(request, "users/login.html", {"login_failed":True})
+        return render(request, "accounts/login.html", {"login_failed":True})
 
 def onSignup(request):
     pass

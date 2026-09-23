@@ -21,6 +21,6 @@ from django.urls import include, path
 
 urlpatterns = [
     path('', include('onelms_app.urls')),
-    path('users/', include('users.urls')),
+    path('accounts/', include('accounts.urls')),
     path('admin/', admin.site.urls),
 ]

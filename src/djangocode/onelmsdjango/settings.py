@@ -38,7 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'onelms_app.apps.OnelmsAppConfig',
-    'users',
+    'accounts',
 ]
 
 MIDDLEWARE = [
