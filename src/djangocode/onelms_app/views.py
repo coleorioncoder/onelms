@@ -14,7 +14,7 @@ def index(request):
     return HttpResponse(template.render())
 
 # testUser = authenticate(username="__testuser__", password="testpassword")
-# @login_required
+@login_required
 def dashboard(request):
     # currUser = authenticate(username="__testuser__", password="testpassword")
     currUser = User.objects.get(username="__testuser__")
