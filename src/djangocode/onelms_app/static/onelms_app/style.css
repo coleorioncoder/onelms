@@ -1,5 +1,6 @@
 body {
     font-family: sans-serif;
+    background-color: azure;
 }
 #home-navbar {
     position:fixed;
@@ -12,8 +13,24 @@ body {
     text-align: right;
     padding-top: 0.5%;
 }
-#home-navbar * {
+/* #home-navbar * {
     margin: 5px;
+} */
+nav {
+    /* text-align: right; */
+    padding-top: 0.5%;
+    display:flex;
+    gap:0;
+}
+nav * {
+    border-right: 2px solid gray;
+    margin-left: 0px;
+    margin-right: 0px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+nav *:last-child {
+    border-right-style: none;
 }
 .below-navbar {
     position: absolute;

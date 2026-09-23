@@ -24,6 +24,9 @@
 #assignments tr *:first-child {
     text-align: left;
 }
+nav * {
+    margin:0px;
+}
 /* #assignments tr *:first-child {
     text-align: left;
 } */

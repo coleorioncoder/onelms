@@ -1,6 +1,7 @@
 body {
     align-content: center;
     font-family: sans-serif;
+    background-color:azure;
     /* text-align: center; */
 }
 .home-button {
@@ -8,23 +9,42 @@ body {
 }
 .center-page {
     position:absolute;
-    top:30%;
-    left:45%;
+    /* top:30%;
+    left:45%; */
 }
-h1 {
-    text-align:center;
-    top: 45%;
-}
-form {
+.center-page * {
     text-align: center;
 }
 form * {
     margin: 3px;
 }
 input {
-    padding: 2px;
-
+    padding: 5px;
+    border: 2px solid gray;
+    border-radius: 7px;
 }
 /* h1 {
     text-align:center;
 } */
+#main-login-content {
+    border: 5px double black;
+    border-radius: 10px;
+    padding: 5%;
+    padding-top: 4%;
+    padding-bottom: 4%;
+    background-color: white;
+}
+/* #main-login-content * {
+    text-align:center;
+} */
+button {
+    background-color: inherit;
+    border: 2px solid black;
+    border-radius:5px;
+}
+button:hover {
+    background-color: rgba(200, 200, 200, 0.3);
+}
+button:active {
+    background-color: rgba(127, 127, 127, 0.3)
+}
