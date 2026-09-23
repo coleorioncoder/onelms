@@ -13,7 +13,7 @@ body {
     padding-top: 0.5%;
 }
 #home-navbar * {
-    margin: 1%;
+    margin: 5px;
 }
 .below-navbar {
     position: absolute;
