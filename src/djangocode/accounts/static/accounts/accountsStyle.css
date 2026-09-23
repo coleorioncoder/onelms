@@ -1,0 +1,30 @@
+body {
+    align-content: center;
+    font-family: sans-serif;
+    /* text-align: center; */
+}
+.home-button {
+    text-align: left;
+}
+.center-page {
+    position:absolute;
+    top:30%;
+    left:45%;
+}
+h1 {
+    text-align:center;
+    top: 45%;
+}
+form {
+    text-align: center;
+}
+form * {
+    margin: 3px;
+}
+input {
+    padding: 2px;
+
+}
+/* h1 {
+    text-align:center;
+} */

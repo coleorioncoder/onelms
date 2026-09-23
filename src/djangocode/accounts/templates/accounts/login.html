@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!-- {% load static %} -->
+        <meta charset="utf-8">
+        <title>OneLMS User Login</title>
+        <link rel="stylesheet" href="{% static 'accounts/accountsStyle.css' %}">
+    </head>
+    <body>
+        <a class="home-button" href="/">Home</a>
+        <div class="center-page" id="main-login-content">
+            <h1>Log In</h1>
+            <!-- {% if login_failed %} -->
+            <h3>Login failed. </h3>
+            <!-- {% endif %} -->
+            <form action="/accounts/login_user/" method="post">
+                {% csrf_token %}
+                <input name="username" type="text" placeholder="Username"><br>
+                <input name="password" type="password" placeholder="Password"><br>
+                <button type="submit">Log in</button>
+            </form>
+        </div>
+    </body>
+</html>

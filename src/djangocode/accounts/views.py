@@ -1,0 +1,36 @@
+from django.shortcuts import get_object_or_404, render
+from django.template import loader
+from django.http import HttpResponse, HttpResponseRedirect
+from django.contrib.auth import authenticate, login, logout
+
+from onelms_app import views
+
+# Create your views here.
+def loginPage(request):
+    print(request.user)
+    if request.user.is_authenticated:
+        return HttpResponseRedirect("/dashboard")
+    else:
+        template = loader.get_template('accounts/login.html')
+        return HttpResponse(template.render(request=request))
+
+def signupPage(request):
+    pass
+
+
+def onLogin(request):
+    username = request.POST["username"]
+    password = request.POST["password"]
+    user = authenticate(request, username=username, password=password)
+    if user is not None:
+        login(request, user)
+        return HttpResponseRedirect("/dashboard")
+    else:
+        return render(request, "accounts/login.html", {"login_failed":True})
+
+def onSignup(request):
+    pass
+
+def logoutPage(request):
+    logout(request)
+    return HttpResponseRedirect("/")
