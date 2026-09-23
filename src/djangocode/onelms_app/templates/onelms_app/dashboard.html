@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <title>OneLMS Dashboard</title>
-        {% load static %}
+        <!-- {% load static %} -->
         <link rel="stylesheet" href="{% static 'onelms_app/style.css' %}">
         <link rel="stylesheet" href="{% static 'onelms_app/dashboard_style.css' %}">
     </head>
@@ -21,18 +21,25 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <!-- <tr>
                         <td>Example</td>
                         <td>Some time</td>
                         <td>100</td>
-                    </tr>
-                    {% for assignment in user_assignments.all %}
+                    </tr> -->
+                    <!-- {% for assignment in user_assignments.all %} -->
                     <tr>
-                        <td>{{ assignment.name }}</td>
+                        <td><!-- {% if assignment.lms_url %} -->
+                            <a href="{{ assignment.lms_url }}">
+                            <!-- {% endif %} -->
+                                {{ assignment.name }}
+                            <!-- {% if assignment.lms_url %} -->
+                            </a>
+                            <!-- {% endif %} -->
+                        </td>
                         <td>{{ assignment.due_date }}</td>
                         <td>{{ assignment.points }}</td>
                     </tr>
-                    {% endfor %}
+                    <!-- {% endfor %} -->
                 </tbody>
             </table>
         </div>
