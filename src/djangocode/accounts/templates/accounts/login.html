@@ -4,7 +4,7 @@
         <!-- {% load static %} -->
         <meta charset="utf-8">
         <title>OneLMS User Login</title>
-        <link rel="stylesheet" href="{% static 'users/loginStyle.css' %}">
+        <link rel="stylesheet" href="{% static 'accounts/loginStyle.css' %}">
     </head>
     <body>
         <a class="home-button" href="/">Home</a>
@@ -12,7 +12,7 @@
         <!-- {% if login_failed %} -->
         <h3>Login failed. </h3>
         <!-- {% endif %} -->
-        <form action="/users/login_user/" method="post">
+        <form action="/accounts/login_user/" method="post">
             {% csrf_token %}
             <input name="username" type="text" placeholder="Username">
             <input name="password" type="password" placeholder="Password">
