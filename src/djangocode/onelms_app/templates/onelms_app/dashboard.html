@@ -12,40 +12,43 @@
             <a href="/">OneLMS</a>
             <a href="/accounts/logout/">Log Out</a>
         </nav>
-        <h1>Dashboard</h1>
-        <div id="assignments">
-            <h3>Assignments</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Due Date</th>
-                        <th>Points</th> 
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- <tr>
-                        <td>Example</td>
-                        <td>Some time</td>
-                        <td>100</td>
-                    </tr> -->
-                    <!-- {% for assignment in user_assignments.all %} -->
-                    <tr>
-                        <td><!-- {% if assignment.lms_url %} -->
-                            <a href="{{ assignment.lms_url }}">
-                            <!-- {% endif %} -->
-                                {{ assignment.name }}
-                            <!-- {% if assignment.lms_url %} -->
-                            </a>
-                            <!-- {% endif %} -->
-                        </td>
-                        <td>{{ assignment.due_date }}</td>
-                        <td>{{ assignment.points }}</td>
-                    </tr>
-                    <!-- {% endfor %} -->
-                </tbody>
-            </table>
+        <div class="below-navbar">
+            <h1>Dashboard</h1>
+            <div id="assignments">
+                <h3>Assignments</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Due Date</th>
+                            <th>Points</th> 
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- <tr>
+                            <td>Example</td>
+                            <td>Some time</td>
+                            <td>100</td>
+                        </tr> -->
+                        <!-- {% for assignment in user_assignments.all %} -->
+                        <tr>
+                            <td><!-- {% if assignment.lms_url %} -->
+                                <a href="{{ assignment.lms_url }}">
+                                <!-- {% endif %} -->
+                                    {{ assignment.name }}
+                                <!-- {% if assignment.lms_url %} -->
+                                </a>
+                                <!-- {% endif %} -->
+                            </td>
+                            <td>{{ assignment.due_date }}</td>
+                            <td>{{ assignment.points }}</td>
+                        </tr>
+                        <!-- {% endfor %} -->
+                    </tbody>
+                </table>
+            </div>
         </div>
+        
         
     </body>
 </html>

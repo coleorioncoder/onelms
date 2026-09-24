@@ -3,38 +3,47 @@ body {
     background-color: azure;
 }
 #home-navbar {
-    position:fixed;
+    /* position:fixed;
     top:0px;
     left:0px;
     width:100%;
-    height:3%;
+    height:3%; */
     /* border-bottom: 1px solid black;
     background-color: lightgray; */
     text-align: right;
-    padding-top: 0.5%;
+    /* padding-top: 0.5%; */
+
 }
 /* #home-navbar * {
     margin: 5px;
 } */
 nav {
+    position:fixed;
+    top:0px;
+    left:0px;
+    width:100%;
+    height:5%;
+    /* border-bottom: 1px solid black; */
+    /* background-color: lightgray; */
     /* text-align: right; */
     padding-top: 0.5%;
-    display:flex;
-    gap:0;
+    padding-left:4px;
+    padding-right:10px;
+    /* gap:0; */
 }
 nav * {
     border-right: 2px solid gray;
-    margin-left: 0px;
-    margin-right: 0px;
-    padding-left: 10px;
     padding-right: 10px;
+    padding-left: 6px;
+    /* padding-right: 10px; */
 }
 nav *:last-child {
-    border-right-style: none;
+    border-right-width: 0px;
 }
 .below-navbar {
     position: absolute;
-    top:3%;
+    width:100%;
+    top:6%;
 }
 a {
     text-decoration: none;
