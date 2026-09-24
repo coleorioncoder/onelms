@@ -2,7 +2,7 @@ body {
     font-family: sans-serif;
     background-color: azure;
 }
-#home-navbar {
+/* #home-navbar { */
     /* position:fixed;
     top:0px;
     left:0px;
@@ -10,10 +10,10 @@ body {
     height:3%; */
     /* border-bottom: 1px solid black;
     background-color: lightgray; */
-    text-align: right;
+    /* text-align: right; */
     /* padding-top: 0.5%; */
 
-}
+/* } */
 /* #home-navbar * {
     margin: 5px;
 } */
@@ -26,16 +26,15 @@ nav {
     /* border-bottom: 1px solid black; */
     /* background-color: lightgray; */
     /* text-align: right; */
-    padding-top: 0.5%;
-    padding-left:4px;
-    padding-right:10px;
+    padding-top: 0.55%;
+    padding-left:0px;
+    padding-right:0px;
     /* gap:0; */
 }
 nav * {
-    border-right: 2px solid gray;
-    padding-right: 10px;
-    padding-left: 6px;
-    /* padding-right: 10px; */
+    /* border-right: 2px solid gray; */
+    padding-right: 12px;
+    padding-left: 12px;
 }
 nav *:last-child {
     border-right-width: 0px;
@@ -47,4 +46,35 @@ nav *:last-child {
 }
 a {
     text-decoration: none;
+    color:darkcyan;
+}
+a:hover {
+    text-decoration: underline;
+    /* color:rgb(0, 120, 120); */
+}
+a:active {
+    color:rgb(0, 90, 90);
+}
+.nav-align-right {
+    float:right;
+}
+/* .nav-align-right:last-child {
+    border-right-width:0px;
+
+} */
+.nav-align-left:first-child {
+    padding-left: 11px;
+}
+.nav-align-right + .nav-align-right {
+    border-right: 2px solid gray;
+    padding-right: 12px;
+    padding-left: 12px;
+}
+.nav-align-left + .nav-align-left {
+    border-right: 2px solid gray;
+    padding-right: 12px;
+    padding-left: 12px;
+}
+.nav-align-left {
+    float:left;
 }
