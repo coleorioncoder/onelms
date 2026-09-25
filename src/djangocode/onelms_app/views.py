@@ -5,6 +5,8 @@ from django.contrib.auth.decorators import *
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 from django.shortcuts import get_object_or_404, render
+from django.conf import settings
+import os
 
 from .models import Assignment
 

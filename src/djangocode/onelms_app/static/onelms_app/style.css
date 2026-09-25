@@ -26,9 +26,9 @@ nav {
     /* border-bottom: 1px solid black; */
     /* background-color: lightgray; */
     /* text-align: right; */
-    padding-top: 0.55%;
+    padding-top: 0.6%;
     padding-left:0px;
-    padding-right:0px;
+    padding-right:2px;
     /* gap:0; */
 }
 nav * {
@@ -42,7 +42,7 @@ nav *:last-child {
 .below-navbar {
     position: absolute;
     width:100%;
-    top:6%;
+    top:5%;
 }
 a {
     text-decoration: none;
@@ -63,7 +63,7 @@ a:active {
 
 } */
 .nav-align-left:first-child {
-    padding-left: 11px;
+    padding-left: 10px;
 }
 .nav-align-right + .nav-align-right {
     border-right: 2px solid gray;
@@ -75,6 +75,9 @@ a:active {
     padding-right: 12px;
     padding-left: 12px;
 }
+/* .nav-align-right:first-child {
+    padding-right: 14px;
+} */
 .nav-align-left {
     float:left;
 }

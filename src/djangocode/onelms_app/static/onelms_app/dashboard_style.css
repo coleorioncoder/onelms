@@ -11,8 +11,10 @@
 }
 #assignments table {
     width: 100%;
-    border: 1px solid gray;
+    border: 1px solid lightgray;
     border-radius: 5px;
+    padding: 3px;
+    background-color:white;
 }
 /* #assignments h3 {
     border-bottom: 3px double black;
