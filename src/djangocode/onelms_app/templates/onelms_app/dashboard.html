@@ -15,7 +15,7 @@
         <div class="below-navbar">
             <h1>Dashboard</h1>
             <div id="assignments">
-                <h3>Assignments<img src="{% static 'plus.png' %}" id="add-assignment" alt="Add Assignment" width="25px"></h3>
+                <h3>Assignments <!-- <img src="{% static 'plus2.png' %}" id="add-assignment" alt="Add Assignment" width="25px"> --> <span id="add-assignment">+</span></h3>
                 <table>
                     <thead>
                         <tr>
@@ -44,11 +44,18 @@
                             <td>{{ assignment.points }}</td>
                         </tr>
                         <!-- {% endfor %} -->
+                        <form action="/add_assignment/" method="post" id="add-assignment-form">
+                            <tr>
+                                <td><input name="name" id="new-assignment-name" type="text" placeholder="Assignment Name" required></td>
+                                <td><input name="due_date" id="new-assignment-due-date" type="datetime" placeholder="Date Due"></td>
+                                <td><input name="points" id="new-assignment-points" type="number" placeholder="Amount of Points"></td>
+                            </tr>
+                        </form>
                     </tbody>
                 </table>
             </div>
         </div>
         
-        
+        <script src="{% static 'onelms_app/dashboardScript.js' %}"></script>
     </body>
 </html>
