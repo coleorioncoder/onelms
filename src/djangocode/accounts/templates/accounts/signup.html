@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!-- {% load static %} -->
+        <meta charset="utf-8">
+        <title>OneLMS User Sign Up</title>
+        <link rel="stylesheet" href="{% static 'accounts/accountsStyle.css' %}">
+        <link rel="stylesheet" href="{% static 'onelms_app/style.css' %}">
+    </head>
+    <body>
+        <a class="home-button" href="/">OneLMS</a>
+        <div class="center-page" id="main-signup-content">
+            <h1>Sign Up</h1>
+            <!-- {% if signup_failed %} -->
+            <p>Account creation failed.<br>There is already a user named {{ username }}.</p>
+            <!-- {% endif %} -->
+            <form action="/accounts/signup_user/" method="post">
+                {% csrf_token %}
+                <input name="username" type="text" placeholder="Username" required><br>
+                <input name="email" type="email" placeholder="Email Address"><br>
+                <input id="password" name="password" type="password" placeholder="Password" required><br>
+                <input id="confirm-password" name="confirm_password" type="password" placeholder="Confirm Password" required><br>
+                <button type="submit">Create Account</button>
+            </form>
+        </div>
+
+        <script src="{% static 'accounts/accountsScript.js' %}"></script>
+    </body>
+</html>

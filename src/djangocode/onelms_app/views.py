@@ -17,7 +17,7 @@ def index(request):
 @login_required
 def dashboard(request):
     # currUser = authenticate(username="__testuser__", password="testpassword")
-    currUser = User.objects.get(username="__testuser__")
+    currUser = request.user
     # currUser = testUser
     assignments = Assignment.objects.filter(user=currUser)
     print(currUser)

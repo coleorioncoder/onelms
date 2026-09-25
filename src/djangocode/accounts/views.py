@@ -2,6 +2,7 @@ from django.shortcuts import get_object_or_404, render
 from django.template import loader
 from django.http import HttpResponse, HttpResponseRedirect
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.models import User
 
 from onelms_app import views
 
@@ -15,7 +16,8 @@ def loginPage(request):
         return HttpResponse(template.render(request=request))
 
 def signupPage(request):
-    pass
+    template = loader.get_template('accounts/signup.html')
+    return HttpResponse(template.render(request=request))
 
 
 def onLogin(request):
@@ -29,7 +31,17 @@ def onLogin(request):
         return render(request, "accounts/login.html", {"login_failed":True})
 
 def onSignup(request):
-    pass
+    username = request.POST["username"]
+    password = request.POST["password"]
+    email = request.POST["email"]
+    if len(User.objects.filter(username=username)) != 0:
+        return render(request, "accounts/signup.html", {"signup_failed":True, "username":username})
+    else:
+        newUser = User.objects.create_user(username=username, password=password)
+        if email is not "":
+            newUser.email = email
+        login(request, newUser)
+        return HttpResponseRedirect("/dashboard")
 
 def logoutPage(request):
     logout(request)
