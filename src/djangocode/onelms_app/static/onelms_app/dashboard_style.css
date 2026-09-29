@@ -31,23 +31,20 @@
 /* #assignments tr *:first-child {
     text-align: left;
 } */
-#add-assignment {
+#add-assignment-btn {
     float:right;
     font-weight: bold;
     top:10px;
     font-size: 25px;
     margin-right:10px;
 }
-#add-assignment:hover {
+#add-assignment-btn:hover {
     color:rgb(90, 90, 90);
     cursor:pointer;
 }
-#add-assignment:active {
+#add-assignment-btn:active {
     color:gray;
 }
-#add-assignment-form {
-    display:none;
-}
-#add-assignment-form * {
+.add-assignment-table-row {
     display:none;
 }
