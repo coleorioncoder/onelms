@@ -48,11 +48,11 @@
                             {% csrf_token %}
                             <tr class="add-assignment-table-row">
                                 <td><input name="name" id="new-assignment-name" type="text" placeholder="Assignment Name" required></td>
-                                <td><input name="due_date" id="new-assignment-due-date" type="datetime" placeholder="Date Due"></td>
+                                <td><input name="due_date" id="new-assignment-due-date" type="date" placeholder="Date Due"></td>
                                 <td><input name="points" id="new-assignment-points" type="number" placeholder="Amount of Points"></td>
                             </tr>
                             <tr class="add-assignment-table-row">
-                                <td><button type="submit">Register Assignment</button><button type="button">Cancel</button></td>
+                                <td><button type="submit">Register Assignment</button><button type="button" id="add-assignment-cancel">Cancel</button></td>
                             </tr>
                         </form>
                     </tbody>
