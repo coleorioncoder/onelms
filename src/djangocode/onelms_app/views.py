@@ -8,7 +8,7 @@ from django.shortcuts import get_object_or_404, render
 from django.conf import settings
 import os
 
-from .models import Assignment
+from assignments.models import Assignment
 
 # Create your views here.
 def index(request):

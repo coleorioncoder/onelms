@@ -1,3 +1,12 @@
 from django.db import models
+from django.contrib.auth.models import User
+from onelms_app.models import LMSIntegration
 
 # Create your models here.
+class Assignment(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    name = models.CharField("Assignment Name")
+    lms = models.ForeignKey(LMSIntegration, on_delete=models.CASCADE, blank=True)
+    lms_link = models.URLField("Assignment URL", blank=True)
+    due_date = models.DateTimeField("Due Date", blank=True)
+    points = models.PositiveIntegerField("Points", blank=True)

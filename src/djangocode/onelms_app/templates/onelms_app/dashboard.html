@@ -14,7 +14,7 @@
         </nav>
         <div class="below-navbar">
             <h1>Dashboard</h1>
-            <div id="classes">
+            <div id="classes" class="widget">
                 <h3>Classes / Grades</h3>
                 <table>
                     <thead>
@@ -30,7 +30,7 @@
                             <td>N/A</td>
                         </tr>
                         <!-- {% endif %} -->
-                        <!-- {% else %} -->
+                        
                         <!-- {% for user_class in user_classes.all %} -->
                         <tr>
                             <td><!-- {% if user_class.url %} -->
@@ -44,11 +44,11 @@
                             <td>{{ user_class.grade }}</td>
                         </tr>
                         <!-- {% endfor %} -->
-                        <!-- {% endelse %} -->
+                        
                     </tbody>
                 </table>
             </div>
-            <div id="assignments">
+            <div id="assignments" class="widget">
                 <h3>Assignments <!-- <img src="{% static 'plus2.png' %}" id="add-assignment" alt="Add Assignment" width="25px"> --> <span id="add-assignment-btn">+</span></h3>
                 <table>
                     <thead>
