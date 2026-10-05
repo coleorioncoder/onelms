@@ -15,6 +15,15 @@ class LMSIntegration(models.Model):
     # other values
 
 
+class UserClass(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    name = models.CharField("Class Name")
+    location = models.CharField("Class Location", max_length=255)
+    lms = models.ForeignKey(LMSIntegration, on_delete=models.CASCADE)
+    grade = models.FloatField("Grade")
+
+
+
 # class Assignment(models.Model):
 #     user = models.ForeignKey(User, on_delete=models.CASCADE)
 #     name = models.CharField("Assignment Name")
