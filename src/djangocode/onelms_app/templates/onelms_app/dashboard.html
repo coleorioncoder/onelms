@@ -14,6 +14,40 @@
         </nav>
         <div class="below-navbar">
             <h1>Dashboard</h1>
+            <div id="classes">
+                <h3>Classes / Grades</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Class</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- {% if len(user_classes.all) == 0 %} -->
+                        <tr>
+                            <td>No classes available</td>
+                            <td>N/A</td>
+                        </tr>
+                        <!-- {% endif %} -->
+                        <!-- {% else %} -->
+                        <!-- {% for user_class in user_classes.all %} -->
+                        <tr>
+                            <td><!-- {% if user_class.url %} -->
+                                <a href="{{ user_class.url }}">
+                                <!-- {% endif %} -->
+                                    {{ user_class.name }}
+                                <!-- {% if user_class.url %} -->
+                                </a>
+                                <!-- {% endif %} -->
+                            </td>
+                            <td>{{ user_class.grade }}</td>
+                        </tr>
+                        <!-- {% endfor %} -->
+                        <!-- {% endelse %} -->
+                    </tbody>
+                </table>
+            </div>
             <div id="assignments">
                 <h3>Assignments <!-- <img src="{% static 'plus2.png' %}" id="add-assignment" alt="Add Assignment" width="25px"> --> <span id="add-assignment-btn">+</span></h3>
                 <table>
