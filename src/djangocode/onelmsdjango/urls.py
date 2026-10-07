@@ -23,5 +23,6 @@ urlpatterns = [
     path('', include('onelms_app.urls')),
     path('accounts/', include('accounts.urls')),
     path('assignments/', include('assignments.urls')),
+    path('lms/', include('lms_integrations.urls')),
     path('admin/', admin.site.urls),
 ]
