@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'onelms_app.apps.OnelmsAppConfig',
     'accounts.apps.AccountsConfig',
     'assignments.apps.AssignmentsConfig',
+    'lms_integrations.apps.LmsIntegrationsConfig'
 ]
 
 MIDDLEWARE = [
