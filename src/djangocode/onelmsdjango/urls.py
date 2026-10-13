@@ -25,4 +25,6 @@ urlpatterns = [
     path('assignments/', include('assignments.urls')),
     path('lms/', include('lms_integrations.urls')),
     path('admin/', admin.site.urls),
+
+    
 ]

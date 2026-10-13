@@ -48,6 +48,26 @@
                     </tbody>
                 </table>
             </div>
+            <div id="lms-integrations" class="widget">
+                <h3>Linked LMS Accounts</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>LMS</th>
+                            <th>Account(s)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- {% if user_lms_integrations.all|length == 0 or True %} -->
+                        <tr>
+                            <td>No LMSs linked.</td>
+                            <td>N/A</td>
+                        </tr>
+                        <!-- {% endif %} -->
+                    </tbody>
+                </table>
+            </div>
+
             <div id="assignments" class="widget">
                 <h3>Assignments <!-- <img src="{% static 'plus2.png' %}" id="add-assignment" alt="Add Assignment" width="25px"> --> <span id="add-assignment-btn">+</span></h3>
                 <table>

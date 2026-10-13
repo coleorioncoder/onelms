@@ -38,10 +38,22 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    #project apps
     'onelms_app.apps.OnelmsAppConfig',
     'accounts.apps.AccountsConfig',
     'assignments.apps.AssignmentsConfig',
-    'lms_integrations.apps.LmsIntegrationsConfig'
+    'lms_integrations.apps.LmsIntegrationsConfig',
+
+    #external apps
+    # 'social_django'
+
+    # Required by allauth
+    'django.contrib.sites',
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google', 
 ]
 
 MIDDLEWARE = [
@@ -52,6 +64,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+
+    'allauth.account.middleware.AccountMiddleware', # Required for allauth
 ]
 
 ROOT_URLCONF = 'onelmsdjango.urls'
@@ -66,12 +80,81 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+
+                #external auth templates
+                # 'social_django.context_processors.backends',
+                # 'social_django.context_processors.login_redirect',
             ],
         },
     },
 ]
 
 WSGI_APPLICATION = 'onelmsdjango.wsgi.application'
+
+
+# Allauth Stuff (much generated / adapted from AI code)
+
+SITE_ID = 1
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',
+]
+
+# Configure Google Provider with Classroom Scopes
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'SCOPE': [
+            'profile',
+            'email',
+            # Add specific Classroom scopes based on your needs:
+            'https://googleapis.com',
+            'https://googleapis.com',
+        ],
+        'AUTH_PARAMS': {
+            'access_type': 'offline',  # CRITICAL: Ensures you get a refresh token to query API when user is offline
+            'prompt': 'select_account consent',
+        },
+        'APP': {
+            'client_id': '1094650775752-i1a3aofqfos7p6f25j9q0gltfk7rbbi0.apps.googleusercontent.com',
+            'secret': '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',
+            'key': 'AIzaSyBNV_NQtZUZe2qL6Hqa91cMBngLZnZH6Qc'
+        },
+        # 'OAUTH_PKCE_ENABLED': True,
+    }
+}
+
+LOGIN_REDIRECT_URL = "/dashboard/"
+
+# # Automatically connect the social account if the email matches an existing Django user
+# SOCIALACCOUNT_SOCIALACCOUNT_STRATEGY = 'allauth.socialaccount.adapter.DefaultSocialAccountAdapter'
+# SOCIALACCOUNT_AUTO_SIGNUP = False 
+
+
+# External Authentication Services (lots generated / adapted from AI code)
+
+# # Request permission scopes needed for data access
+# SOCIAL_AUTH_GOOGLE_OAUTH2_SCOPE = [
+#     'https://googleapis.com',
+#     'https://googleapis.com',
+#     # Add external scopes here, e.g., 'https://googleapis.com'
+# ]
+
+# # Crucial for persistent backend API access
+# SOCIAL_AUTH_GOOGLE_OAUTH2_AUTH_PARAMS = {
+#     'access_type': 'offline',
+#     'prompt': 'select_account' # Forces Google to show consent screen to get refresh token
+# }
+
+# # Ensure social accounts link directly to currently logged-in Django user
+# SOCIAL_AUTH_PIPELINE = (
+#     'social_core.pipeline.social_auth.social_details',
+#     'social_core.pipeline.social_auth.social_uid',
+#     'social_core.pipeline.social_auth.social_user',
+#     'social_core.pipeline.social_auth.associate_user', # Associates with currently logged-in user
+#     'social_core.pipeline.social_auth.load_extra_data', # Saves tokens to database
+#     'social_core.pipeline.user.user_details',
+# )
 
 
 # Database
@@ -125,6 +208,7 @@ STATICFILES_DIRS = [
     BASE_DIR / "static",
     BASE_DIR.parent / "assets"
 ]
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

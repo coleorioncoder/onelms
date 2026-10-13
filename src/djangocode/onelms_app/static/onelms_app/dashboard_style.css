@@ -46,6 +46,17 @@
 
 
 
+/* User LMS Integrations */
+#lms-integrations {
+    width: 25%;
+    padding: 5px;
+    position: absolute;
+    right: 20px;
+    top: initial;
+    text-align: right;
+}
+
+
 /* Assignments */
 #assignments {
     width: 70%;
