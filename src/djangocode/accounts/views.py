@@ -1,6 +1,7 @@
 from django.shortcuts import get_object_or_404, render
 from django.template import loader
 from django.http import HttpResponse, HttpResponseRedirect
+from django.contrib.auth.decorators import *
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 
@@ -46,3 +47,7 @@ def onSignup(request):
 def logoutPage(request):
     logout(request)
     return HttpResponseRedirect("/")
+
+@login_required
+def manageAccount(request):
+    return HttpResponse("Account Management Page")

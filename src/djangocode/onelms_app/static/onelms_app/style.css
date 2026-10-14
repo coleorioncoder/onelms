@@ -1,6 +1,7 @@
 body {
     font-family: sans-serif;
     background-color: azure;
+
 }
 /* #home-navbar { */
     /* position:fixed;
@@ -41,7 +42,7 @@ nav *:last-child {
 }
 .below-navbar {
     position: absolute;
-    width:100%;
+    width: 100%;
     top:5%;
 }
 a {
@@ -80,4 +81,8 @@ a:active {
 } */
 .nav-align-left {
     float:left;
+}
+
+#about p {
+    width:99%;
 }

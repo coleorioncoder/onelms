@@ -11,6 +11,7 @@
         <nav>
             <a href="/" class="nav-align-left">OneLMS</a>
             <a href="/accounts/logout/" class="nav-align-right">Log Out</a>
+            <a href="/accounts/manage/" class="nav-align-right">Account</a>
         </nav>
         <div class="below-navbar">
             <h1>Dashboard</h1>
@@ -49,7 +50,7 @@
                 </table>
             </div>
             <div id="lms-integrations" class="widget">
-                <h3>Linked LMS Accounts</h3>
+                <h3><!-- <span id="add-lms-btn" class="no-display">+</span> -->Linked LMS Accounts</h3>
                 <table>
                     <thead>
                         <tr>
@@ -114,6 +115,7 @@
             </div>
         </div>
         
+        <script src="{% static 'onelms_app/script.js' %}"></script>
         <script src="{% static 'onelms_app/dashboardScript.js' %}"></script>
     </body>
 </html>
