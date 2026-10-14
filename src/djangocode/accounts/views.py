@@ -41,6 +41,7 @@ def onSignup(request):
         newUser = User.objects.create_user(username=username, password=password)
         if email is not "":
             newUser.email = email
+            newUser.save()
         login(request, newUser)
         return HttpResponseRedirect("/dashboard")
 
