@@ -26,5 +26,5 @@ urlpatterns = [
     path('lms/', include('lms_integrations.urls')),
     path('admin/', admin.site.urls),
 
-    
+    path('auth/', include('allauth.urls'))
 ]
