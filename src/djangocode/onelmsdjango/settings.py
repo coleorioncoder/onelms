@@ -105,11 +105,11 @@ AUTHENTICATION_BACKENDS = [
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
         'SCOPE': [
-            'profile',
-            'email',
+            # 'profile',
+            # 'email',
             # Add specific Classroom scopes based on your needs:
-            'https://googleapis.com',
-            'https://googleapis.com',
+            'https://www.googleapis.com/auth/classroom.courses.readonly',
+            'https://www.googleapis.com/auth/classroom.coursework.me.readonly',
         ],
         'AUTH_PARAMS': {
             'access_type': 'offline',  # CRITICAL: Ensures you get a refresh token to query API when user is offline
