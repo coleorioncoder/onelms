@@ -18,7 +18,7 @@
             <h1>Dashboard</h1>
             <div id="classes" class="widget">
                 <h3>Classes / Grades</h3>
-                <table>
+                <table class="main-content">
                     <thead>
                         <tr>
                             <th>Class</th>
@@ -52,30 +52,32 @@
             </div>
             <div id="lms-integrations" class="widget">
                 <h3><!-- <span id="add-lms-btn" class="no-display">+</span> -->Linked LMS Accounts</h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>LMS</th>
-                            <th>Account(s)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- {% if user_lms_integrations.all|length == 0 or True %} -->
-                        <tr>
-                            <td>No LMSs linked.</td>
-                            <td>N/A</td>
-                        </tr>
-                        <!-- {% endif %} -->
-                    </tbody>
-                </table>
-                <div id="add-lms-content">
-                    <a href="{% provider_login_url "google" process="connect" %}">Link Google Classroom</a>
+                <div class="main-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>LMS</th>
+                                <th>Account(s)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- {% if user_lms_integrations.all|length == 0 or True %} -->
+                            <tr>
+                                <td>No LMSs linked.</td>
+                                <td>N/A</td>
+                            </tr>
+                            <!-- {% endif %} -->
+                        </tbody>
+                    </table>
+                    <div id="add-lms-content">
+                        <a href="{% provider_login_url "google" process="connect" %}">Link Google Account</a>
+                    </div>
                 </div>
             </div>
 
             <div id="assignments" class="widget">
                 <h3>Assignments <!-- <img src="{% static 'plus2.png' %}" id="add-assignment" alt="Add Assignment" width="25px"> --> <span id="add-assignment-btn">+</span></h3>
-                <table>
+                <table class="main-content">
                     <thead>
                         <tr>
                             <th>Name</th>

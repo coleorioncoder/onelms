@@ -9,5 +9,6 @@ urlpatterns = [
     path("login_user/", views.onLogin, name="login"),
     path("signup_user/", views.onSignup, name="signup"),
     path("logout/", views.logoutPage, name="logout"),
-    path("manage/", views.manageAccount, name="manage")
+    path("manage/", views.manageAccount, name="manage"),
+    path("connect/", views.connectAccount, name="socialaccount_connect")
 ]

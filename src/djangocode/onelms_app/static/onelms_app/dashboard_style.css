@@ -5,12 +5,15 @@
 .widget h3 {
     margin-bottom: 5px;
 }
-.widget table {
+.widget .main-content {
     width: 100%;
     border: 1px solid lightgray;
     border-radius: 5px;
     padding: 3px;
     background-color:white;
+}
+.widget .main-content table {
+    width:100%;
 }
 .widget tr {
     text-align: right;

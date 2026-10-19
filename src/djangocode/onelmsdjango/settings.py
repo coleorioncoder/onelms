@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'allauth',
     'allauth.account',
     'allauth.socialaccount',
+    'allauth.headless',
     'allauth.socialaccount.providers.google', 
 ]
 
@@ -73,7 +74,9 @@ ROOT_URLCONF = 'onelmsdjango.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [
+            BASE_DIR / "templates"
+        ],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -93,6 +96,10 @@ WSGI_APPLICATION = 'onelmsdjango.wsgi.application'
 
 
 # Allauth Stuff (much generated / adapted from AI code)
+
+# HEADLESS_ONLY = True
+
+# originally from AI
 
 SITE_ID = 1
 

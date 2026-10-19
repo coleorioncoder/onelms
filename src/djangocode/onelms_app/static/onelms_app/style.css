@@ -86,3 +86,7 @@ a:active {
 #about p {
     width:99%;
 }
+
+.no-display {
+    display: none;
+}

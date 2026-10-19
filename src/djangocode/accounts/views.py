@@ -52,3 +52,7 @@ def logoutPage(request):
 @login_required
 def manageAccount(request):
     return HttpResponse("Account Management Page")
+
+@login_required
+def connectAccount(request):
+    return render(request, "accounts/connect_account.html", {"provider": "google"})

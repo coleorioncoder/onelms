@@ -1,0 +1,118 @@
+<!-- Content adapted (copied almost entirely) from django-allauth/allauth/templates/allauth/layouts/base.html to override styling -->
+{% extends "allauth/layouts/base.html" %}
+
+{% block extra_head %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'onelms_app/style.css' %}">
+    <style>
+        #base-main-menu-content {
+            position:fixed;
+            top:0px;
+            left:0px;
+            width:100%;
+            height:5%;
+            /* border-bottom: 1px solid black; */
+            /* background-color: lightgray; */
+            /* text-align: right; */
+            padding-top: 0.6%;
+            padding-left:0px;
+            padding-right:2px;
+            /* gap:0; */
+        }
+        #base-main-menu-content ul {
+            float:right;
+            position: fixed;
+            top: 0px;
+            right: 0px;
+            width:100%;
+            height:20%;
+
+        }
+        #base-main-menu-content ul li {
+            /* code adapted (copied mostly) from https://stackoverflow.com/questions/25778209/aligning-li-items-in-the-same-line */
+            display: inline-block;
+            vertical-align: middle;
+            list-style-position: inside;
+            list-style-type: disc;
+            position:relative;
+            top: -1%;
+        }
+        #base-main-menu-content * {
+            /* border-right: 2px solid gray; */
+            padding-right: 12px;
+            padding-left: 12px;
+        }
+        #base-messages-content {
+            position: absolute;
+            top: 9%;
+        }
+    </style>
+{% endblock extra_head %}
+
+
+
+{% block extra_body %}
+    <span id="base-main-content-end" class="no-display"></span>
+
+    <script>
+        const bodyChildren = document.body.children;
+        const divEls = document.body.getElementsByTagName("div");
+        var mainDivInd = 0;
+        // {% if messages %}
+            mainDivInd = 1;
+
+            var messagesDiv = divEls[0]
+            messagesDiv.id = "base-messages-content"
+        // {% endif %}
+        const mainDivEl = divEls[mainDivInd];
+        const mainDivUl = mainDivEl.getElementsByTagName("ul")[0]
+        
+        mainDivEl.id = "base-main-menu-content"
+        mainDivEl.getElementsByTagName("strong")[0].style.display = "none";
+
+        for (let el of mainDivUl.children) {
+            el.className += " nav-align-right"
+        }
+
+        var homeBtn = document.createElement("li")
+        homeBtn.innerHTML = "<a href=\"/dashboard/\">OneLMS</a>";
+        // homeBtn.style.position = "absolute";
+        homeBtn.className += " nav-align-left"
+        // homeBtn.style.top = "50%";
+        mainDivUl.insertAdjacentElement("afterbegin", homeBtn);
+
+        var contentBlockStartEl = document.createElement("span")
+        contentBlockStartEl.id = "base-main-content-start"
+        contentBlockStartEl.innerHTML = "Start Content Block"
+        contentBlockStartEl.className += "no-display"
+        mainDivEl.insertAdjacentElement("afterend", contentBlockStartEl)
+        
+
+        var elsWithinContentBlock = [];
+        var currentlyWithinContentBlock = false;
+        for (let i = 0; i < bodyChildren.length; i++) {
+            if (bodyChildren[i].id === "base-main-content-start") {
+                currentlyWithinContentBlock = true;
+                continue;
+            } else if (bodyChildren[i].id === "base-main-content-end") {
+                currentlyWithinContentBlock = false;
+                continue;
+            }
+
+            if (currentlyWithinContentBlock) {
+                elsWithinContentBlock.push(bodyChildren[i])
+            }
+        }
+        for (let el of elsWithinContentBlock) {
+            el.style.position = "relative"
+            let messagesHeight = 0;
+            // {% if messages %}
+                messagesHeight = messagesDiv.clientHeight
+            // {% endif %}
+            el.style.top = el.clientTop + window.innerHeight/12 + messagesHeight + "px";
+        }
+
+        
+    </script>
+{% endblock %}
+
