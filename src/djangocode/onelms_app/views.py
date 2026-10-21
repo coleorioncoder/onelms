@@ -22,7 +22,8 @@ def dashboard(request):
     currUser = request.user
     # currUser = testUser
     assignments = Assignment.objects.filter(user=currUser)
+    
     print(currUser)
     # template = loader.get_template("onelms_app/dashboard.html")
-    context = {"user_assignments": assignments}
+    context = {"user_assignments": assignments, "username": currUser.get_username()}
     return render(request, "onelms_app/dashboard.html", context)
