@@ -132,6 +132,7 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 LOGIN_REDIRECT_URL = "/dashboard/"
+ACCOUNT_EMAIL_VERIFICATION = "none"
 
 # # Automatically connect the social account if the email matches an existing Django user
 # SOCIALACCOUNT_SOCIALACCOUNT_STRATEGY = 'allauth.socialaccount.adapter.DefaultSocialAccountAdapter'
