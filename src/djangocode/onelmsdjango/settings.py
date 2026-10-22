@@ -112,7 +112,7 @@ AUTHENTICATION_BACKENDS = [
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
         'SCOPE': [
-            # 'openid',
+            # 'openid'
             # 'profile',
             # 'email',
             # Add specific Classroom scopes based on your needs:
@@ -133,8 +133,8 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 
-LOGIN_REDIRECT_URL = "/dashboard/"
-ACCOUNT_EMAIL_VERIFICATION = "none"
+# LOGIN_REDIRECT_URL = "/dashboard/"
+# ACCOUNT_EMAIL_VERIFICATION = "none"
 
 # # Automatically connect the social account if the email matches an existing Django user
 # SOCIALACCOUNT_SOCIALACCOUNT_STRATEGY = 'allauth.socialaccount.adapter.DefaultSocialAccountAdapter'
