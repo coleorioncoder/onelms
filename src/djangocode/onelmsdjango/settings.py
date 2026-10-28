@@ -45,16 +45,12 @@ INSTALLED_APPS = [
     'assignments.apps.AssignmentsConfig',
     'lms_integrations.apps.LmsIntegrationsConfig',
 
-    #external apps
-    # 'social_django'
-
-    # Required by allauth
-    'django.contrib.sites',
+    #allauth apps
     'allauth',
     'allauth.account',
     'allauth.socialaccount',
-    'allauth.headless',
-    'allauth.socialaccount.providers.google', 
+    'allauth.socialaccount.providers.google'
+    
 ]
 
 MIDDLEWARE = [
@@ -66,7 +62,8 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 
-    'allauth.account.middleware.AccountMiddleware', # Required for allauth
+    #allauth
+    'allauth.account.middleware.AccountMiddleware'
 ]
 
 ROOT_URLCONF = 'onelmsdjango.urls'
@@ -84,9 +81,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
 
-                #external auth templates
-                # 'social_django.context_processors.backends',
-                # 'social_django.context_processors.login_redirect',
+                
             ],
         },
     },

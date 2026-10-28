@@ -1,9 +1,36 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+# lots of code adapted from https://www.geeksforgeeks.org/python/python-django-google-authentication-and-fetching-mails-from-scratch/
+import os
+import json
+from google_auth_oauthlib.flow import Flow, InstalledAppFlow
+from googleapiclient.discovery import build
+from google.oauth2.credentials import Credentials
+from django.conf import settings
 
+
+CLIENT_SECRETS_FILE = settings.BASE_DIR / "client_secret_1094650775752-i1a3aofqfos7p6f25j9q0gltfk7rbbi0.apps.googleusercontent.com.json"
+SCOPES = [
+    'https://www.googleapis.com/auth/classroom.courses.readonly',
+    'https://www.googleapis.com/auth/classroom.coursework.me.readonly',
+    'https://www.googleapis.com/auth/calendar.events.readonly',
+]
+
+REDIRECT_URI = "http://localhost:8000/lms/google/callback"
 
 # Create your views here.
 def nonAllauthGoogleLogin(request):
-    pass
+    flow = Flow.from_client_secrets_file(
+        CLIENT_SECRETS_FILE,
+        scopes=SCOPES,
+        redirect_uri=REDIRECT_URI
+    )
+
+    authorization_url, state = flow.authorization_url(access_type="offline", prompt="consent select_account")
+
+    request.session['state'] = state
+    return redirect(authorization_url)
+
+
 
 def googleCallbackView(request):
     pass
