@@ -123,7 +123,7 @@ SOCIALACCOUNT_PROVIDERS = {
             'secret': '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',
             'key': 'AIzaSyBNV_NQtZUZe2qL6Hqa91cMBngLZnZH6Qc'
         },
-        # 'OAUTH_PKCE_ENABLED': True,
+        'OAUTH_PKCE_ENABLED': True,
     }
 }
 

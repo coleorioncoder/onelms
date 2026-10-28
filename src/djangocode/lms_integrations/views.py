@@ -32,5 +32,26 @@ def nonAllauthGoogleLogin(request):
 
 
 
-def googleCallbackView(request):
-    pass
+def googleCallback(request):
+    flow = Flow.from_client_secrets_file(
+        CLIENT_SECRETS_FILE,
+        scopes=SCOPES,
+        redirect_uri=REDIRECT_URI,
+        state=request.session.get('state')
+    )
+
+    flow.fetch_token(authorization_response=request.build_absolute_uri())
+    credentials = flow.credentials
+
+    with open('token.json', 'w') as token:
+        token.write(credentials.to_json())
+
+    classroom_service = build("classroom", "v1", credentials=credentials)
+
+    classroom_results = classroom_service.courses().list(pageSize=10).execute()
+    courses = classroom_results.get("courses", [])
+
+    print(courses)
+
+    return render(request, "onelms_app/dashboard.html", {"username": request.user.get_username()})
+    # pass
