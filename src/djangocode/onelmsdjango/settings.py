@@ -118,11 +118,11 @@ SOCIALACCOUNT_PROVIDERS = {
             'access_type': 'offline',  # CRITICAL: Ensures you get a refresh token to query API when user is offline
             'prompt': 'select_account consent',
         },
-        'APP': {
-            'client_id': '1094650775752-i1a3aofqfos7p6f25j9q0gltfk7rbbi0.apps.googleusercontent.com',
-            'secret': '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',
-            'key': 'AIzaSyBNV_NQtZUZe2qL6Hqa91cMBngLZnZH6Qc'
-        },
+        # 'APP': {
+        #     'client_id': '1094650775752-i1a3aofqfos7p6f25j9q0gltfk7rbbi0.apps.googleusercontent.com',
+        #     'secret': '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',
+        #     'key': 'AIzaSyBNV_NQtZUZe2qL6Hqa91cMBngLZnZH6Qc'
+        # },
         'OAUTH_PKCE_ENABLED': True,
     }
 }
