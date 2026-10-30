@@ -69,9 +69,14 @@
                             <!-- {% endif %} -->
                         </tbody>
                     </table>
-                    <div id="add-lms-content">
+                    <!-- <div id="add-lms-content">
                         <a href="{% provider_login_url 'google' process='connect' %}">Link Google Account</a>
-                    </div>
+                    </div> -->
+                    <form method="POST" action="{% url 'google_login' %}">
+                        {% csrf_token %}
+                        <button type="submit">Link Google Account</button>
+                        
+                    </form>
                     <!-- <script src="//accounts.google.com/gsi/client" async></script>
                     <div id="g_id_onload"
                         data-client_id="1094650775752-i1a3aofqfos7p6f25j9q0gltfk7rbbi0.apps.googleusercontent.com"

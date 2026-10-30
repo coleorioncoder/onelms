@@ -6,6 +6,8 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 from django.shortcuts import get_object_or_404, render
 from django.conf import settings
+from allauth.socialaccount.models import SocialToken, SocialAccount
+from django.db import models
 import os
 
 from assignments.models import Assignment
