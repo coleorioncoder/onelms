@@ -55,3 +55,8 @@ def googleCallback(request):
 
     return render(request, "onelms_app/dashboard.html", {"username": request.user.get_username()})
     # pass
+
+
+
+def syncGoogleData(request):
+    pass

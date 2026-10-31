@@ -22,6 +22,11 @@ def index(request):
 def dashboard(request):
     # currUser = authenticate(username="__testuser__", password="testpassword")
     currUser = request.user
+
+    
+
+
+    
     # currUser = testUser
     assignments = Assignment.objects.filter(user=currUser)
     
@@ -29,3 +34,4 @@ def dashboard(request):
     # template = loader.get_template("onelms_app/dashboard.html")
     context = {"user_assignments": assignments, "username": currUser.get_username()}
     return render(request, "onelms_app/dashboard.html", context)
+

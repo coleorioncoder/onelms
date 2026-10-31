@@ -50,7 +50,10 @@ INSTALLED_APPS = [
     'allauth.account',
     'allauth.socialaccount',
     'allauth.socialaccount.providers.google'
-    
+
+    # #django rest framework apps
+    # 'rest_framework',
+    # 'rest_framework_simplejwt',
 ]
 
 MIDDLEWARE = [

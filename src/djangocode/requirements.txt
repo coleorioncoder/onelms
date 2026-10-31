@@ -6,6 +6,8 @@ cryptography==50.0.2
 defusedxml==0.7.1
 Django==6.1.1
 django-allauth==65.19.7
+djangorestframework==3.18.3
+djangorestframework_simplejwt==5.5.1
 google-api-core==2.42.0
 google-api-python-client==2.201.0
 google-auth==2.61.0
@@ -23,6 +25,7 @@ pyasn1_modules==0.4.2
 pycparser==3.11
 PyJWT==2.15.1
 pyparsing==3.3.3
+python-decouple==3.8
 python3-openid==3.2.0
 requests==2.34.2
 requests-oauthlib==2.0.0
