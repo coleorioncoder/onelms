@@ -32,6 +32,13 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    #jwt-allauth app(s)
+    'jwt_allauth',
+
+    #django rest framework apps
+    'rest_framework',
+    'rest_framework.authtoken',
+
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -52,7 +59,6 @@ INSTALLED_APPS = [
     'allauth.socialaccount.providers.google'
 
     # #django rest framework apps
-    # 'rest_framework',
     # 'rest_framework_simplejwt',
 ]
 
@@ -93,7 +99,13 @@ TEMPLATES = [
 WSGI_APPLICATION = 'onelmsdjango.wsgi.application'
 
 
-# Allauth Stuff (much generated / adapted from AI code)
+# Allauth and JWT-Allauth Stuff (much generated / adapted from AI code)
+
+AUTH_USER_MODEL = 'jwt_allauth.JAUser'
+
+MIGRATION_MODULES = {
+    'jwt_allauth': 'onelmsdjango.migrations_external.jwt_allauth',
+}
 
 # HEADLESS_ONLY = True
 

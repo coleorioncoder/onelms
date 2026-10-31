@@ -27,5 +27,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('auth/', include('allauth.urls')),
-    path('_allauth/', include('allauth.headless.urls'))
+    # path('_allauth/', include('allauth.headless.urls')),
+    path('jwt-allauth/', include('jwt_allauth.urls')),
 ]
