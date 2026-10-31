@@ -32,13 +32,6 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    #jwt-allauth app(s)
-    'jwt_allauth',
-
-    #django rest framework apps
-    'rest_framework',
-    'rest_framework.authtoken',
-
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -51,6 +44,13 @@ INSTALLED_APPS = [
     'accounts.apps.AccountsConfig',
     'assignments.apps.AssignmentsConfig',
     'lms_integrations.apps.LmsIntegrationsConfig',
+
+    #jwt-allauth app(s)
+    'jwt_allauth',
+
+    #django rest framework apps
+    'rest_framework',
+    'rest_framework.authtoken',
 
     #allauth apps
     'allauth',
