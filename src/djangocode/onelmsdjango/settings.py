@@ -101,11 +101,11 @@ WSGI_APPLICATION = 'onelmsdjango.wsgi.application'
 
 # Allauth and JWT-Allauth Stuff (much generated / adapted from AI code)
 
-AUTH_USER_MODEL = 'jwt_allauth.JAUser'
+# AUTH_USER_MODEL = 'jwt_allauth.JAUser'
 
-MIGRATION_MODULES = {
-    'jwt_allauth': 'onelmsdjango.migrations_external.jwt_allauth',
-}
+# MIGRATION_MODULES = {
+#     'jwt_allauth': 'onelmsdjango.migrations_external.jwt_allauth',
+# }
 
 # HEADLESS_ONLY = True
 
