@@ -6,6 +6,8 @@ cryptography==50.0.2
 defusedxml==0.7.1
 Django==6.1.1
 django-allauth==65.19.7
+django-jwt-allauth==1.5.1
+django-user-agents==0.4.0
 djangorestframework==3.18.3
 djangorestframework_simplejwt==5.5.1
 google-api-core==2.42.0
@@ -33,5 +35,8 @@ social-auth-app-django==7.1.0
 social-auth-core==6.1.1
 sqlparse==0.6.0
 typing_extensions==4.16.0
+ua-parser==1.0.2
+ua-parser-builtins==202610
 uritemplate==4.2.0
 urllib3==2.8.0
+user-agents==2.2.0
