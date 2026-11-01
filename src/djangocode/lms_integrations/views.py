@@ -1,10 +1,12 @@
 from django.shortcuts import render, redirect
+from django.http import HttpResponse
 # lots of code adapted from https://www.geeksforgeeks.org/python/python-django-google-authentication-and-fetching-mails-from-scratch/
 import os
 import json
 from google_auth_oauthlib.flow import Flow, InstalledAppFlow
 from googleapiclient.discovery import build
 from google.oauth2.credentials import Credentials
+from onelms_app.views import getAllauthSocialToken
 from django.conf import settings
 
 
@@ -42,6 +44,7 @@ def googleCallback(request):
 
     flow.fetch_token(authorization_response=request.build_absolute_uri())
     credentials = flow.credentials
+    # credentials = getAllauthSocialToken(request)
 
     with open('token.json', 'w') as token:
         token.write(credentials.to_json())
@@ -59,4 +62,33 @@ def googleCallback(request):
 
 
 def syncGoogleData(request):
-    pass
+    token = getAllauthSocialToken(request)
+    t_uri = ""
+    c_id = None
+    c_secret = None
+    with open(CLIENT_SECRETS_FILE) as credsFile:
+        webJson = json.load(credsFile)["web"]
+        t_uri = str(webJson["token_uri"])
+        c_id = webJson["client_id"]
+        c_secret = webJson["client_secret"]
+
+    
+
+    creds = Credentials(
+        token=token.token,
+        refresh_token=token.token_secret,
+        token_uri=t_uri,
+        client_id=c_id,
+        client_secret=c_secret,
+    )
+
+    classroom_service = build("classroom", "v1", credentials=creds)
+    classroom_results = classroom_service.courses().list().execute()
+    courses = classroom_results.get("courses", [])
+
+    print(courses)
+
+    return HttpResponse(courses)
+
+def defaultGoogleLoginRedirect(request):
+    return redirect(request, "/dashboard/")

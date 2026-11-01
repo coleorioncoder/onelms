@@ -15,6 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+import lms_integrations.views as lmsviews
 from django.urls import include, path
 
 
@@ -29,4 +30,5 @@ urlpatterns = [
     path('auth/', include('allauth.urls')),
     # path('_allauth/', include('allauth.headless.urls')),
     path('jwt-allauth/', include('jwt_allauth.urls')),
+    path('login/google/callback', lmsviews.syncGoogleData),
 ]

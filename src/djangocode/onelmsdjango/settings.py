@@ -103,9 +103,9 @@ WSGI_APPLICATION = 'onelmsdjango.wsgi.application'
 
 # AUTH_USER_MODEL = 'jwt_allauth.JAUser'
 
-# MIGRATION_MODULES = {
-#     'jwt_allauth': 'onelmsdjango.migrations_external.jwt_allauth',
-# }
+MIGRATION_MODULES = {
+    'jwt_allauth': 'onelmsdjango.migrations_external.jwt_allauth',
+}
 
 # HEADLESS_ONLY = True
 
