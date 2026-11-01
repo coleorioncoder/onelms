@@ -6,7 +6,9 @@ import json
 from google_auth_oauthlib.flow import Flow, InstalledAppFlow
 from googleapiclient.discovery import build
 from google.oauth2.credentials import Credentials
+from rest_framework.response import Response
 from onelms_app.views import getAllauthSocialToken
+from onelms_app.models import UserClass, LMSIntegration
 from django.conf import settings
 
 
@@ -72,7 +74,16 @@ def syncGoogleData(request):
         c_id = webJson["client_id"]
         c_secret = webJson["client_secret"]
 
-    
+    lms_integration = None
+    if LMSIntegration.objects.filter(user=request.user, providerStr="google").exists():
+        lms_integration = LMSIntegration.objects.get(user=request.user, providerStr="google")
+        lms_integration.apiToken = token.token
+        lms_integration.apiUrl = t_uri
+        lms_integration.apiRefreshToken = token.token_secret
+    else:
+        lms_integration = LMSIntegration(user=request.user, providerStr="google", apiUrl=t_uri, apiToken=token.token, apiRefreshToken=token.token_secret)
+    lms_integration.save()    
+
 
     creds = Credentials(
         token=token.token,
@@ -83,12 +94,40 @@ def syncGoogleData(request):
     )
 
     classroom_service = build("classroom", "v1", credentials=creds)
-    classroom_results = classroom_service.courses().list().execute()
-    courses = classroom_results.get("courses", [])
+    classroom_courses = classroom_service.courses().list().execute()
+    courses = classroom_courses.get("courses", [])
 
     print(courses)
 
-    return HttpResponse(courses)
+    for gclassroom_course in courses:
+        user_course = None
+        # user_course = UserClass.objects.get_or_create(user=request.user, class_id=gclassroom_course['id'])
+        # user_course[0].name = gclassroom_course['name']
+        # user_course[0].location = gclassroom_course['room'] if gclassroom_course['room'] is not None else ""
+        # user_course[0].grade = 100.0
+        # user_course[0].save()
+        if UserClass.objects.filter(class_id=gclassroom_course['id'], user=request.user).exists():
+            user_course = UserClass.objects.get(class_id=gclassroom_course['id'], user=request.user)
+            user_course.name = gclassroom_course['name']
+            user_course.location = gclassroom_course['room'] if 'room' in gclassroom_course else ""
+            user_course.grade = 100.0
+            user_course.url = gclassroom_course['alternateLink']
+            user_course.lms = lms_integration
+        else:
+            user_course = UserClass(
+                user=request.user, 
+                name=gclassroom_course['name'], 
+                class_id=gclassroom_course['id'], 
+                lms=lms_integration, 
+                grade=100.0, 
+                url=gclassroom_course['alternateLink'], 
+                location=gclassroom_course['room'] if 'room' in gclassroom_course else ""
+            )
+        user_course.save()
+
+        
+
+    return HttpResponse(json.dumps(courses))
 
 def defaultGoogleLoginRedirect(request):
     return redirect(request, "/dashboard/")

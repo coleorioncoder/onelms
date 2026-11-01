@@ -11,7 +11,7 @@ from allauth.socialaccount.models import SocialToken, SocialAccount
 from django.db import models
 import os
 
-from assignments.models import Assignment
+from assignments.models import Assignment, UserClass
 
 # Create your views here.
 def index(request):
@@ -41,10 +41,11 @@ def dashboard(request):
     
     # currUser = testUser
     assignments = Assignment.objects.filter(user=currUser)
+    courses = UserClass.objects.filter(user=currUser)
     
     print(currUser)
     # template = loader.get_template("onelms_app/dashboard.html")
-    context = {"user_assignments": assignments, "username": currUser.get_username()}
+    context = {"user_assignments": assignments, "username": currUser.get_username(), "user_classes": courses}
     return render(request, "onelms_app/dashboard.html", context)
 
 

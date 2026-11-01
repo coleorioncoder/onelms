@@ -15,15 +15,19 @@ User = get_user_model()
 
 class LMSIntegration(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
-    apiUrl = models.URLField("API URL")
+    providerStr = models.CharField("LMS Provider")
+    apiUrl = models.URLField("API URL", blank=True)
     apiToken = models.CharField("API key/token")
+    apiRefreshToken = models.CharField("API refresh token")
     # other values
 
 
 class UserClass(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     name = models.CharField("Class Name")
+    class_id = models.CharField("Class Id", unique=True, default="")
     location = models.CharField("Class Location", max_length=255, blank=True)
+    url = models.URLField("Class URL", blank=True)
     lms = models.ForeignKey(LMSIntegration, on_delete=models.CASCADE)
     grade = models.FloatField("Grade")
 
