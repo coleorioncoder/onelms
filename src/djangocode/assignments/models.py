@@ -14,5 +14,5 @@ class Assignment(models.Model):
     lms = models.ForeignKey(LMSIntegration, on_delete=models.CASCADE, blank=True)
     lms_link = models.URLField("Assignment URL", blank=True)
     due_date = models.DateTimeField("Due Date", blank=True)
-    points = models.PositiveIntegerField("Points", blank=True)
+    points = models.PositiveIntegerField("Points", blank=True, null=True)
     user_class = models.ForeignKey(UserClass, on_delete=models.CASCADE, blank=True)

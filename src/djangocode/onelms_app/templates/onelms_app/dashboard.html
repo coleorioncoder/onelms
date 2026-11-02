@@ -110,16 +110,20 @@
                         </tr> -->
                         <!-- {% for assignment in user_assignments.all %} -->
                         <tr>
-                            <td><!-- {% if assignment.lms_url %} -->
-                                <a href="{{ assignment.lms_url }}">
+                            <td><!-- {% if assignment.lms_link %} -->
+                                <a href="{{ assignment.lms_link }}">
                                 <!-- {% endif %} -->
                                     {{ assignment.name }}
-                                <!-- {% if assignment.lms_url %} -->
+                                <!-- {% if assignment.lms_link %} -->
                                 </a>
                                 <!-- {% endif %} -->
                             </td>
                             <td>{{ assignment.due_date }}</td>
-                            <td>{{ assignment.points }}</td>
+                            <td><!-- {% if assignment.points == None %} -->
+                                Ungraded
+                                <!-- {% else %} -->
+                                {{ assignment.points }}
+                            </td><!-- {% endif %} -->
                         </tr>
                         <!-- {% endfor %} -->
                         <form action="/assignments/add_assignment/" method="post" id="add-assignment-form">

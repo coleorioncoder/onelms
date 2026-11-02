@@ -10,6 +10,8 @@ from rest_framework.response import Response
 from onelms_app.utils import getAllauthSocialToken
 from onelms_app.models import UserClass, LMSIntegration
 from assignments.models import Assignment
+from datetime import datetime, timezone
+import tzlocal
 from django.conf import settings
 
 
@@ -97,7 +99,6 @@ def syncGoogleData(request: HttpRequest):
 
 
     
-    
     creds = Credentials(
         token=token.token,
         refresh_token=token.token_secret,
@@ -134,13 +135,13 @@ def syncGoogleData(request: HttpRequest):
         # user_course[0].location = gclassroom_course['room'] if gclassroom_course['room'] is not None else ""
         # user_course[0].grade = 100.0
         # user_course[0].save()
-        if UserClass.objects.filter(class_id=gclassroom_course['id'], user=request.user).exists():
+        if UserClass.objects.filter(class_id=gclassroom_course['id'], lms=lms_integration, user=request.user).exists():
             user_course = UserClass.objects.get(class_id=gclassroom_course['id'], user=request.user)
             user_course.name = gclassroom_course['name']
             user_course.location = gclassroom_course['room'] if 'room' in gclassroom_course else ""
             user_course.grade = 100.0
             user_course.url = gclassroom_course['alternateLink']
-            user_course.lms = lms_integration
+            # user_course.lms = lms_integration
         else:
             user_course = UserClass(
                 user=request.user, 
@@ -166,7 +167,28 @@ def syncGoogleData(request: HttpRequest):
 
             if Assignment.objects.filter(user=request.user, user_class=user_course, assignment_id=gcassignment['id']).exists():
                 classroom_assignment = Assignment.objects.get(user=request.user, user_class=user_course, assignment_id=gcassignment['id'])
-                # classroom_assignment.name = 
+                classroom_assignment.name = gcassignment['title']
+                classroom_assignment.lms = lms_integration
+                classroom_assignment.lms_link = gcassignment['alternateLink']
+                classroom_assignment.points = gcassignment['maxPoints'] if 'maxPoints' in gcassignment else None
+                if 'dueDate' in gcassignment and 'dueTime' in gcassignment:
+                    classroom_assignment.due_date = datetime(gcassignment['dueDate']['year'], gcassignment['dueDate']['month'], gcassignment['dueDate']['day'], gcassignment['dueTime']['hours'], gcassignment['dueTime']['minutes'], tzinfo=timezone.utc).astimezone(tzlocal.get_localzone())
+            else:
+                classroom_assignment = Assignment(
+                    user=request.user, 
+                    name=gcassignment['title'], 
+                    assignment_id=gcassignment['id'], 
+                    lms=lms_integration, 
+                    lms_link=gcassignment['alternateLink'], 
+                    due_date=datetime(gcassignment['dueDate']['year'], gcassignment['dueDate']['month'], gcassignment['dueDate']['day'], gcassignment['dueTime']['hours'], gcassignment['dueTime']['minutes'], tzinfo=timezone.utc).astimezone(tzlocal.get_localzone()) if 'dueDate' in gcassignment and 'dueTime' in gcassignment else None,
+                    points=gcassignment['maxPoints'] if 'maxPoints' in gcassignment else None,
+                    user_class=user_course
+                )
+            classroom_assignment.save()
+
+        for assignment in Assignment.objects.filter(user=request.user, lms=lms_integration, user_class=user_course):
+            if assignment.assignment_id not in curr_assignment_ids:
+                assignment.delete()
 
 
 
