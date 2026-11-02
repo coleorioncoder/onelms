@@ -10,6 +10,7 @@ User = get_user_model()
 class Assignment(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     name = models.CharField("Assignment Name")
+    assignment_id = models.CharField("Assignment Id", blank=True)
     lms = models.ForeignKey(LMSIntegration, on_delete=models.CASCADE, blank=True)
     lms_link = models.URLField("Assignment URL", blank=True)
     due_date = models.DateTimeField("Due Date", blank=True)

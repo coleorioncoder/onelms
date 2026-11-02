@@ -164,10 +164,9 @@ def syncGoogleData(request: HttpRequest):
             curr_assignment_ids.append(gcassignment['id'])
             classroom_assignment = None
 
-            # if Assignment.objects.filter()
-
-            
-
+            if Assignment.objects.filter(user=request.user, user_class=user_course, assignment_id=gcassignment['id']).exists():
+                classroom_assignment = Assignment.objects.get(user=request.user, user_class=user_course, assignment_id=gcassignment['id'])
+                # classroom_assignment.name = 
 
 
 
