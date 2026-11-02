@@ -36,10 +36,10 @@ def dashboard(request):
     #         client_secret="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"
     #     )
 
-    try:
-        syncGoogleData(request)
-    finally:
-        pass
+    # try:
+    syncGoogleData(request)
+    # finally:
+        # pass
 
     
     # currUser = testUser

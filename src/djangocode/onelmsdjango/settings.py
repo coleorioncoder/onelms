@@ -107,6 +107,8 @@ MIGRATION_MODULES = {
     'jwt_allauth': 'onelmsdjango.migrations_external.jwt_allauth',
 }
 
+EMAIL_VERIFICATION = None
+
 # HEADLESS_ONLY = True
 
 # originally from AI

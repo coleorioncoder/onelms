@@ -95,6 +95,8 @@ def syncGoogleData(request: HttpRequest):
         return HttpResponseRedirect("/dashboard/")
 
 
+    
+    
     creds = Credentials(
         token=token.token,
         refresh_token=token.token_secret,
@@ -102,9 +104,18 @@ def syncGoogleData(request: HttpRequest):
         client_id=c_id,
         client_secret=c_secret,
     )
+    
 
     classroom_service = build("classroom", "v1", credentials=creds)
-    classroom_courses = classroom_service.courses().list().execute()
+    classroom_courses = None
+    try:
+        classroom_courses = classroom_service.courses().list().execute()
+    except:
+        lms_integration.delete()
+        pass
+
+    if classroom_courses == None:
+        return HttpResponseRedirect("/dashboard/")
     # classroom_coursework = classroom_service.courses().courseWork().list().execute()
     courses = classroom_courses.get("courses", [])
 
@@ -142,12 +153,14 @@ def syncGoogleData(request: HttpRequest):
         user_course.save()
 
         classroom_coursework = classroom_service.courses().courseWork().list(courseId=gclassroom_course['id']).execute()
-        course_assignments = classroom_coursework # classroom_coursework.get()
+        course_assignments = classroom_coursework.get("courseWork", [])
 
+        print()
         print("Course assignments for google classroom course", gclassroom_course['name']+":", course_assignments)
 
     for user_course in UserClass.objects.filter(user=request.user):
         if user_course.class_id not in curr_class_ids:
+            print("Deleting UserClass", user_course)
             user_course.delete()
 
 
