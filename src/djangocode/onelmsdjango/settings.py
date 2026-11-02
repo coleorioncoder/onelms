@@ -128,6 +128,7 @@ SOCIALACCOUNT_PROVIDERS = {
             # Add specific Classroom scopes based on your needs:
             'https://www.googleapis.com/auth/classroom.courses.readonly',
             'https://www.googleapis.com/auth/classroom.coursework.me.readonly',
+            'https://www.googleapis.com/auth/classroom.coursework.students.readonly',
             'https://www.googleapis.com/auth/calendar.events.readonly',
         ],
         'AUTH_PARAMS': {
@@ -145,6 +146,7 @@ SOCIALACCOUNT_PROVIDERS = {
 
 SOCIALACCOUNT_STORE_TOKENS = True
 LOGIN_REDIRECT_URL = '/dashboard/'
+# ACCOUNT_ADAPTER = 'accounts.adapters.MySocialaccountAdapter'
 
 # LOGIN_REDIRECT_URL = "/dashboard/"
 # ACCOUNT_EMAIL_VERIFICATION = "none"

@@ -30,5 +30,5 @@ urlpatterns = [
     path('auth/', include('allauth.urls')),
     # path('_allauth/', include('allauth.headless.urls')),
     path('jwt-allauth/', include('jwt_allauth.urls')),
-    path('login/google/callback', lmsviews.syncGoogleData),
+    path('sync_google/', lmsviews.syncGoogleData),
 ]

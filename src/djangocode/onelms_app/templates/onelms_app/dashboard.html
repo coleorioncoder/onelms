@@ -56,17 +56,24 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>LMS</th>
+                                <th>LMS / Service</th>
                                 <th>Account(s)</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <!-- {% if user_lms_integrations.all|length == 0 or True %} -->
+                            <!-- {% if user_lms_integrations.all|length == 0 %} -->
                             <tr>
                                 <td>No LMSs linked.</td>
                                 <td>N/A</td>
                             </tr>
                             <!-- {% endif %} -->
+
+                            <!-- {% for lms_integration in user_lms_integrations.all %} -->
+                            <tr>
+                                <td>{{ lms_integration.providerDisplayName }}</td>
+                                <td>Info Not Available Yet</td>
+                            </tr>
+                            <!-- {% endfor %} -->
                         </tbody>
                     </table>
                     <!-- <div id="add-lms-content">

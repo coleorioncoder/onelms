@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpRequest, HttpResponseRedirect
 # lots of code adapted from https://www.geeksforgeeks.org/python/python-django-google-authentication-and-fetching-mails-from-scratch/
 import os
 import json
@@ -7,7 +7,7 @@ from google_auth_oauthlib.flow import Flow, InstalledAppFlow
 from googleapiclient.discovery import build
 from google.oauth2.credentials import Credentials
 from rest_framework.response import Response
-from onelms_app.views import getAllauthSocialToken
+from onelms_app.utils import getAllauthSocialToken
 from onelms_app.models import UserClass, LMSIntegration
 from django.conf import settings
 
@@ -63,8 +63,10 @@ def googleCallback(request):
 
 
 
-def syncGoogleData(request):
+def syncGoogleData(request: HttpRequest):
     token = getAllauthSocialToken(request)
+    # if token == None:
+    #     return HttpResponseRedirect("/dashboard/")
     t_uri = ""
     c_id = None
     c_secret = None
@@ -77,12 +79,20 @@ def syncGoogleData(request):
     lms_integration = None
     if LMSIntegration.objects.filter(user=request.user, providerStr="google").exists():
         lms_integration = LMSIntegration.objects.get(user=request.user, providerStr="google")
-        lms_integration.apiToken = token.token
-        lms_integration.apiUrl = t_uri
-        lms_integration.apiRefreshToken = token.token_secret
-    else:
-        lms_integration = LMSIntegration(user=request.user, providerStr="google", apiUrl=t_uri, apiToken=token.token, apiRefreshToken=token.token_secret)
-    lms_integration.save()    
+        if token != None:
+            lms_integration.apiToken = token.token
+            lms_integration.apiUrl = t_uri
+            lms_integration.providerDisplayName = "Google"
+            lms_integration.apiRefreshToken = token.token_secret
+            lms_integration.save()
+        else:
+            lms_integration.delete()
+    elif token != None:
+        lms_integration = LMSIntegration(user=request.user, providerStr="google", providerDisplayName="Google", apiUrl=t_uri, apiToken=token.token, apiRefreshToken=token.token_secret)
+        lms_integration.save()
+
+    if token == None:
+        return HttpResponseRedirect("/dashboard/")
 
 
     creds = Credentials(
@@ -95,11 +105,17 @@ def syncGoogleData(request):
 
     classroom_service = build("classroom", "v1", credentials=creds)
     classroom_courses = classroom_service.courses().list().execute()
+    # classroom_coursework = classroom_service.courses().courseWork().list().execute()
     courses = classroom_courses.get("courses", [])
 
-    print(courses)
+    print("===================================")
+    print("Google classroom courses:", courses)
 
+    
+
+    curr_class_ids = []
     for gclassroom_course in courses:
+        curr_class_ids.append(gclassroom_course['id'])
         user_course = None
         # user_course = UserClass.objects.get_or_create(user=request.user, class_id=gclassroom_course['id'])
         # user_course[0].name = gclassroom_course['name']
@@ -125,9 +141,20 @@ def syncGoogleData(request):
             )
         user_course.save()
 
+        classroom_coursework = classroom_service.courses().courseWork().list(courseId=gclassroom_course['id']).execute()
+        course_assignments = classroom_coursework # classroom_coursework.get()
+
+        print("Course assignments for google classroom course", gclassroom_course['name']+":", course_assignments)
+
+    for user_course in UserClass.objects.filter(user=request.user):
+        if user_course.class_id not in curr_class_ids:
+            user_course.delete()
+
+
+
         
 
-    return HttpResponse(json.dumps(courses))
+    return HttpResponseRedirect("/dashboard/")
 
 def defaultGoogleLoginRedirect(request):
     return redirect(request, "/dashboard/")

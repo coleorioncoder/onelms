@@ -16,6 +16,7 @@ User = get_user_model()
 class LMSIntegration(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     providerStr = models.CharField("LMS Provider")
+    providerDisplayName = models.CharField("LMS Display Name",)
     apiUrl = models.URLField("API URL", blank=True)
     apiToken = models.CharField("API key/token")
     apiRefreshToken = models.CharField("API refresh token")
@@ -25,7 +26,7 @@ class LMSIntegration(models.Model):
 class UserClass(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     name = models.CharField("Class Name")
-    class_id = models.CharField("Class Id", unique=True, default="")
+    class_id = models.CharField("Class Id", unique=True)
     location = models.CharField("Class Location", max_length=255, blank=True)
     url = models.URLField("Class URL", blank=True)
     lms = models.ForeignKey(LMSIntegration, on_delete=models.CASCADE)

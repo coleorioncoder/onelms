@@ -8,10 +8,11 @@ from django.shortcuts import get_object_or_404, render
 from django.conf import settings
 from google.oauth2.credentials import Credentials
 from allauth.socialaccount.models import SocialToken, SocialAccount
+from lms_integrations.views import syncGoogleData
 from django.db import models
 import os
 
-from assignments.models import Assignment, UserClass
+from assignments.models import Assignment, UserClass, LMSIntegration
 
 # Create your views here.
 def index(request):
@@ -36,27 +37,21 @@ def dashboard(request):
     #     )
 
 
-
+    # syncGoogleData(request)
 
     
     # currUser = testUser
     assignments = Assignment.objects.filter(user=currUser)
     courses = UserClass.objects.filter(user=currUser)
+    LMSs = LMSIntegration.objects.filter(user=currUser)
     
     print(currUser)
     # template = loader.get_template("onelms_app/dashboard.html")
-    context = {"user_assignments": assignments, "username": currUser.get_username(), "user_classes": courses}
+    context = {"user_assignments": assignments, "username": currUser.get_username(), "user_classes": courses, "user_lms_integrations": LMSs}
     return render(request, "onelms_app/dashboard.html", context)
 
 
-#adapted from code on https://stackoverflow.com/questions/79419279/how-to-use-django-allauth-for-google-api and https://stackoverflow.com/questions/75302078/how-do-i-refresh-the-google-access-token-with-django-allauth
-@login_required
-def getAllauthSocialToken(request: HttpRequest, provider_str: str = 'google'):
-    user_token = None
-    if SocialToken.objects.filter(account__provider=provider_str, account__user_id=request.user.pk).exists():
-        user_token = SocialToken.objects.filter(account__provider=provider_str, account__user_id=request.user.pk).last()
-    # user_token = SocialToken.objects.get(account__provider=provider_str, account__user=request.user)
-    return user_token
+
 
 # def loadAssignments(user):
 
