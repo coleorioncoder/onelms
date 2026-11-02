@@ -9,6 +9,7 @@ from google.oauth2.credentials import Credentials
 from rest_framework.response import Response
 from onelms_app.utils import getAllauthSocialToken
 from onelms_app.models import UserClass, LMSIntegration
+from assignments.models import Assignment
 from django.conf import settings
 
 
@@ -158,7 +159,19 @@ def syncGoogleData(request: HttpRequest):
         print()
         print("Course assignments for google classroom course", gclassroom_course['name']+":", course_assignments)
 
-    for user_course in UserClass.objects.filter(user=request.user):
+        curr_assignment_ids = []
+        for gcassignment in course_assignments:
+            curr_assignment_ids.append(gcassignment['id'])
+            classroom_assignment = None
+
+            # if Assignment.objects.filter()
+
+            
+
+
+
+
+    for user_course in UserClass.objects.filter(user=request.user, lms=lms_integration):
         if user_course.class_id not in curr_class_ids:
             print("Deleting UserClass", user_course)
             user_course.delete()
