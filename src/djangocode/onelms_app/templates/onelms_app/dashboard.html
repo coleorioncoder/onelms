@@ -5,6 +5,7 @@
         <title>OneLMS Dashboard</title>
         <!-- {% load static %} -->
         <!-- {% load socialaccount %} -->
+        <!-- {% load tz %} -->
         <link rel="stylesheet" href="{% static 'onelms_app/style.css' %}">
         <link rel="stylesheet" href="{% static 'onelms_app/dashboard_style.css' %}">
     </head>
@@ -118,7 +119,9 @@
                                 </a>
                                 <!-- {% endif %} -->
                             </td>
-                            <td>{{ assignment.due_date }}</td>
+                            <td>
+                                {{ assignment.due_date|localtime }}
+                            </td>
                             <td><!-- {% if assignment.points == None %} -->
                                 Ungraded
                                 <!-- {% else %} -->

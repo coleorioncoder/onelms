@@ -99,6 +99,9 @@ TEMPLATES = [
 WSGI_APPLICATION = 'onelmsdjango.wsgi.application'
 
 
+# USE_TZ = True
+
+
 # Allauth and JWT-Allauth Stuff (much generated / adapted from AI code)
 
 # AUTH_USER_MODEL = 'jwt_allauth.JAUser'

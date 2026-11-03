@@ -167,24 +167,34 @@ def syncGoogleData(request: HttpRequest):
             curr_assignment_ids.append(gcassignment['id'])
             classroom_assignment = None
 
+            assignment_id = gcassignment['id']
+            assignment_name = gcassignment['title']
+            assignment_link = gcassignment['alternateLink']
+            assignment_points = gcassignment['maxPoints'] if 'maxPoints' in gcassignment else None
+            assignment_due_date = datetime(
+                gcassignment['dueDate']['year'], 
+                gcassignment['dueDate']['month'], 
+                gcassignment['dueDate']['day'], 
+                gcassignment['dueTime']['hours'], 
+                gcassignment['dueTime']['minutes'], 
+                tzinfo=timezone.utc) if 'dueDate' in gcassignment and 'dueTime' in gcassignment else None
 
-            if Assignment.objects.filter(user=request.user, user_class=user_course, assignment_id=gcassignment['id']).exists():
-                classroom_assignment = Assignment.objects.get(user=request.user, user_class=user_course, assignment_id=gcassignment['id'])
-                classroom_assignment.name = gcassignment['title']
+            if Assignment.objects.filter(user=request.user, user_class=user_course, assignment_id=assignment_id).exists():
+                classroom_assignment = Assignment.objects.get(user=request.user, user_class=user_course, assignment_id=assignment_id)
+                classroom_assignment.name = assignment_name
                 classroom_assignment.lms = lms_integration
-                classroom_assignment.lms_link = gcassignment['alternateLink']
-                classroom_assignment.points = gcassignment['maxPoints'] if 'maxPoints' in gcassignment else None
-                if 'dueDate' in gcassignment and 'dueTime' in gcassignment:
-                    classroom_assignment.due_date = datetime(gcassignment['dueDate']['year'], gcassignment['dueDate']['month'], gcassignment['dueDate']['day'], gcassignment['dueTime']['hours'], gcassignment['dueTime']['minutes'], tzinfo=timezone.utc).astimezone(ZoneInfo("MST"))
+                classroom_assignment.lms_link = assignment_link
+                classroom_assignment.points = assignment_points
+                classroom_assignment.due_date = assignment_due_date
             else:
                 classroom_assignment = Assignment(
                     user=request.user, 
-                    name=gcassignment['title'], 
-                    assignment_id=gcassignment['id'], 
+                    name=assignment_name, 
+                    assignment_id=assignment_id, 
                     lms=lms_integration, 
-                    lms_link=gcassignment['alternateLink'], 
-                    due_date=datetime(gcassignment['dueDate']['year'], gcassignment['dueDate']['month'], gcassignment['dueDate']['day'], gcassignment['dueTime']['hours'], gcassignment['dueTime']['minutes'], tzinfo=timezone.utc).astimezone(ZoneInfo("MST")) if 'dueDate' in gcassignment and 'dueTime' in gcassignment else None,
-                    points=gcassignment['maxPoints'] if 'maxPoints' in gcassignment else None,
+                    lms_link=assignment_link, 
+                    due_date=assignment_due_date,
+                    points=assignment_points,
                     user_class=user_course
                 )
             classroom_assignment.save()
