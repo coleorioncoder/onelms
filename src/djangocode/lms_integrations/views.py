@@ -123,11 +123,12 @@ def syncGoogleData(request: HttpRequest):
     courses = classroom_courses.get("courses", [])
 
     print("===================================")
-    print("Google classroom courses:", courses)
+    # print("Google classroom courses:", courses)
 
     
 
     curr_class_ids = []
+    curr_assignment_ids = []
     for gclassroom_course in courses:
         curr_class_ids.append(gclassroom_course['id'])
         user_course = None
@@ -159,9 +160,9 @@ def syncGoogleData(request: HttpRequest):
         course_assignments = classroom_coursework.get("courseWork", [])
 
         print()
-        print("Course assignments for google classroom course", gclassroom_course['name']+":", course_assignments)
+        # print("Course assignments for google classroom course", gclassroom_course['name']+":", course_assignments)
 
-        curr_assignment_ids = []
+        # curr_assignment_ids = []
         for gcassignment in course_assignments:
             curr_assignment_ids.append(gcassignment['id'])
             classroom_assignment = None
@@ -188,9 +189,9 @@ def syncGoogleData(request: HttpRequest):
                 )
             classroom_assignment.save()
 
-        for assignment in Assignment.objects.filter(user=request.user, lms=lms_integration, user_class=user_course):
-            if assignment.assignment_id not in curr_assignment_ids:
-                assignment.delete()
+    for assignment in Assignment.objects.filter(user=request.user, lms=lms_integration):
+        if assignment.assignment_id not in curr_assignment_ids:
+            assignment.delete()
 
 
 
