@@ -185,7 +185,7 @@ def syncGoogleData(request: HttpRequest):
                 classroom_assignment.lms = lms_integration
                 classroom_assignment.lms_link = assignment_link
                 classroom_assignment.points = assignment_points
-                classroom_assignment.due_date = assignment_due_date
+                classroom_assignment.due_date = assignment_due_date.astimezone() if assignment_due_date != None else None
             else:
                 classroom_assignment = Assignment(
                     user=request.user, 
@@ -193,7 +193,7 @@ def syncGoogleData(request: HttpRequest):
                     assignment_id=assignment_id, 
                     lms=lms_integration, 
                     lms_link=assignment_link, 
-                    due_date=assignment_due_date,
+                    due_date=assignment_due_date.astimezone() if assignment_due_date != None else None,
                     points=assignment_points,
                     user_class=user_course
                 )
