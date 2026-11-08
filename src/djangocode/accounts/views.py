@@ -55,7 +55,7 @@ def logoutPage(request):
 
 @login_required
 def manageAccount(request):
-    return HttpResponse("Account Management Page")
+    return HttpResponseRedirect("/auth/") # HttpResponse("Account Management Page")
 
 @login_required
 def connectAccount(request):
