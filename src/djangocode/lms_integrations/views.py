@@ -123,7 +123,7 @@ def syncGoogleData(request: HttpRequest):
     courses = classroom_courses.get("courses", [])
 
     print("===================================")
-    # print("Google classroom courses:", courses)
+    print("Google classroom courses:", courses)
 
     print(datetime.now())
 
@@ -160,7 +160,7 @@ def syncGoogleData(request: HttpRequest):
         course_assignments = classroom_coursework.get("courseWork", [])
 
         print()
-        # print("Course assignments for google classroom course", gclassroom_course['name']+":", course_assignments)
+        print("Course assignments for google classroom course", gclassroom_course['name']+":", course_assignments)
 
         # curr_assignment_ids = []
         for gcassignment in course_assignments:
@@ -176,8 +176,7 @@ def syncGoogleData(request: HttpRequest):
                 gcassignment['dueDate']['month'], 
                 gcassignment['dueDate']['day'], 
                 gcassignment['dueTime']['hours'], 
-                gcassignment['dueTime']['minutes'], 
-                tzinfo=timezone.utc) if 'dueDate' in gcassignment and 'dueTime' in gcassignment else None
+                gcassignment['dueTime']['minutes']).replace(tzinfo=timezone.utc) if 'dueDate' in gcassignment and 'dueTime' in gcassignment else None
 
             if Assignment.objects.filter(user=request.user, user_class=user_course, assignment_id=assignment_id).exists():
                 classroom_assignment = Assignment.objects.get(user=request.user, user_class=user_course, assignment_id=assignment_id)
