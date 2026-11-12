@@ -84,15 +84,25 @@ def syncGoogleData(request: HttpRequest):
     if LMSIntegration.objects.filter(user=request.user, providerStr="google").exists():
         lms_integration = LMSIntegration.objects.get(user=request.user, providerStr="google")
         if token != None:
-            lms_integration.apiToken = token.token
-            lms_integration.apiUrl = t_uri
-            lms_integration.providerDisplayName = "Google"
-            lms_integration.apiRefreshToken = token.token_secret
+            if lms_integration.apiToken != token.token:
+                lms_integration.apiToken = token.token
+            if lms_integration.apiUrl != t_uri:
+                lms_integration.apiUrl = t_uri
+            if lms_integration.providerDisplayName != "Google":
+                lms_integration.providerDisplayName = "Google"
+            if lms_integration.apiRefreshToken != token.token_secret:
+                lms_integration.apiRefreshToken = token.token_secret
             lms_integration.save()
         else:
             lms_integration.delete()
     elif token != None:
-        lms_integration = LMSIntegration(user=request.user, providerStr="google", providerDisplayName="Google", apiUrl=t_uri, apiToken=token.token, apiRefreshToken=token.token_secret)
+        lms_integration = LMSIntegration(
+            user=request.user, 
+            providerStr="google", 
+            providerDisplayName="Google", 
+            apiUrl=t_uri, 
+            apiToken=token.token, 
+            apiRefreshToken=token.token_secret)
         lms_integration.save()
 
     if token == None:
@@ -139,7 +149,8 @@ def syncGoogleData(request: HttpRequest):
         # user_course[0].save()
         if UserClass.objects.filter(class_id=gclassroom_course['id'], lms=lms_integration, user=request.user).exists():
             user_course = UserClass.objects.get(class_id=gclassroom_course['id'], user=request.user)
-            user_course.name = gclassroom_course['name']
+            if user_course.name != gclassroom_course['name']:
+                user_course.name = gclassroom_course['name']
             user_course.location = gclassroom_course['room'] if 'room' in gclassroom_course else ""
             user_course.grade = 100.0
             user_course.url = gclassroom_course['alternateLink']
