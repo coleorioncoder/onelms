@@ -6,7 +6,8 @@
         <!-- {% load static %} -->
         <!-- {% load socialaccount %} -->
         <!-- {% load tz %} -->
-        <!-- {% get_current_timezone as TIME_ZONE %} -->
+        <!-- {% get_current_timezone as USR_TIME_ZONE %} -->
+        <!-- {% load tz_tags %} -->
         <link rel="stylesheet" href="{% static 'onelms_app/style.css' %}">
         <link rel="stylesheet" href="{% static 'onelms_app/dashboard_style.css' %}">
     </head>
@@ -121,7 +122,8 @@
                                 <!-- {% endif %} -->
                             </td>
                             <td>
-                                <time class="utc-time">{{ assignment.due_date|localtime }}</time>
+                                {{ assignment.due_date|localtime }}
+
                             </td>
                             <td><!-- {% if assignment.points == None %} -->
                                 Ungraded

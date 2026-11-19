@@ -3,6 +3,7 @@
 from django import template
 from django.utils import timezone
 from django.utils.html import format_html
+from zoneinfo import ZoneInfo
 
 register = template.Library()
 
@@ -22,13 +23,14 @@ def local_time(dt, fmt="M j, Y, g:i A"):
         fallback,
     )
 
-@register.simple_tag
-def astimezone(dt, tz="UTC"):
+@register.filter
+def astimezone(dt, tzone="UTC"):
     if not dt:
         return ""
     if timezone.is_naive(dt):
         dt = timezone.make_aware(dt, timezone.utc)
-    
-    new_datetime = dt.astimezone(tz)
+
+    print(tzone)
+    new_datetime = dt.astimezone(ZoneInfo(tzone))
     return new_datetime
     

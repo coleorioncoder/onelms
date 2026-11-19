@@ -22,7 +22,7 @@ def index(request):
 
 # testUser = authenticate(username="__testuser__", password="testpassword")
 @login_required
-def dashboard(request):
+def dashboard(request : HttpRequest):
     # currUser = authenticate(username="__testuser__", password="testpassword")
     currUser = request.user
 

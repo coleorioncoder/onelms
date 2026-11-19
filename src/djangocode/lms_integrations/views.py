@@ -10,7 +10,8 @@ from rest_framework.response import Response
 from onelms_app.utils import getAllauthSocialToken
 from onelms_app.models import UserClass, LMSIntegration
 from assignments.models import Assignment
-from datetime import datetime, timezone, UTC, tzinfo
+from datetime import datetime, timezone, UTC
+from django.utils.timezone import make_aware, tzinfo
 from zoneinfo import ZoneInfo
 import tzlocal
 from django.conf import settings
@@ -182,12 +183,12 @@ def syncGoogleData(request: HttpRequest):
             assignment_name = gcassignment['title']
             assignment_link = gcassignment['alternateLink']
             assignment_points = gcassignment['maxPoints'] if 'maxPoints' in gcassignment else None
-            assignment_due_date = datetime(
+            assignment_due_date = make_aware(datetime(
                 gcassignment['dueDate']['year'], 
                 gcassignment['dueDate']['month'], 
                 gcassignment['dueDate']['day'], 
                 gcassignment['dueTime']['hours'], 
-                gcassignment['dueTime']['minutes']).replace(tzinfo=timezone.utc) if 'dueDate' in gcassignment and 'dueTime' in gcassignment else None
+                gcassignment['dueTime']['minutes']), timezone.utc) if 'dueDate' in gcassignment and 'dueTime' in gcassignment else None
 
             if Assignment.objects.filter(user=request.user, user_class=user_course, assignment_id=assignment_id).exists():
                 classroom_assignment = Assignment.objects.get(user=request.user, user_class=user_course, assignment_id=assignment_id)
