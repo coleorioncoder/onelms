@@ -99,7 +99,8 @@ TEMPLATES = [
 WSGI_APPLICATION = 'onelmsdjango.wsgi.application'
 
 
-# USE_TZ = True
+USE_TZ = True
+TIME_ZONE = 'UTC'
 
 
 # Allauth and JWT-Allauth Stuff (much generated / adapted from AI code)
