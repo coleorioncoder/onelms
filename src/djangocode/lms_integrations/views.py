@@ -183,12 +183,12 @@ def syncGoogleData(request: HttpRequest):
             assignment_name = gcassignment['title']
             assignment_link = gcassignment['alternateLink']
             assignment_points = gcassignment['maxPoints'] if 'maxPoints' in gcassignment else None
-            assignment_due_date = make_aware(datetime(
+            assignment_due_date = datetime(
                 gcassignment['dueDate']['year'], 
                 gcassignment['dueDate']['month'], 
                 gcassignment['dueDate']['day'], 
                 gcassignment['dueTime']['hours'], 
-                gcassignment['dueTime']['minutes']), timezone.utc) if 'dueDate' in gcassignment and 'dueTime' in gcassignment else None
+                gcassignment['dueTime']['minutes']).replace(tzinfo=timezone.utc) if 'dueDate' in gcassignment and 'dueTime' in gcassignment else None
 
             if Assignment.objects.filter(user=request.user, user_class=user_course, assignment_id=assignment_id).exists():
                 classroom_assignment = Assignment.objects.get(user=request.user, user_class=user_course, assignment_id=assignment_id)

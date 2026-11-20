@@ -11,6 +11,21 @@ window.addEventListener("load", function (e) {
     lmsIntegrationsWidget.style.top = offsetTop + classesWidgetHeight + "px";
 })
 
+// code adapted (copied almost entirely) from Google AI
+document.querySelectorAll("time.utc-time").forEach(el => {
+    if (el.getAttribute("datetime") == "None" || el.getAttribute("datetime") == "") {
+        return;
+    }
+    let aware_dt = new Date(el.getAttribute("datetime"));
+    el.textContent = aware_dt.toLocaleString(document.documentElement.lang || navigator.language || "en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "numeric"
+    })
+})
+
 
 function onAddAssignment(e) {
     for (let i = 0; i < addAssignmentTableRows.length; i ++) {
