@@ -133,9 +133,10 @@
                         <!-- {% endfor %} -->
                         <form action="/assignments/add_assignment/" method="post" id="add-assignment-form">
                             {% csrf_token %}
+                            <input type="hidden" name="usertz" class="user-tz">
                             <tr class="add-assignment-table-row">
                                 <td><input name="name" id="new-assignment-name" type="text" placeholder="Assignment Name" required></td>
-                                <td><input name="due_date" id="new-assignment-due-date" type="date" placeholder="Date Due"></td>
+                                <td><input name="due_date" id="new-assignment-due-date" type="datetime-local" placeholder="Date Due"></td>
                                 <td><input name="points" id="new-assignment-points" type="number" placeholder="Amount of Points"></td>
                             </tr>
                             <tr class="add-assignment-table-row">

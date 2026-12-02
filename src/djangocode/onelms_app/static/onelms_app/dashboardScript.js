@@ -9,6 +9,19 @@ window.addEventListener("load", function (e) {
     classesWidgetHeight = classesWidget.clientHeight;
     offsetTop = classesWidget.offsetTop;
     lmsIntegrationsWidget.style.top = offsetTop + classesWidgetHeight + "px";
+    // addAssignmentTimezoneTag.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+})
+
+document.querySelectorAll("input.user-tz").forEach(el => {
+    el.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    // let parentFormEl = el.parentElement
+    // while (parentFormEl !== document.body && parentFormEl.tagName !== "FORM") {
+    //     parentFormEl = parentFormEl.parentElement
+    //     if (parentFormEl == document.body) {
+    //         return;
+    //     }
+    // }
+    // parentFormEl.addEventListener("")
 })
 
 // code adapted (copied almost entirely) from Google AI
