@@ -3,7 +3,7 @@
 
 ## About
 
-OneLMS is a project, originally developed by a single student that aims to make school assignment management across different learning management systems easier. The primary goal is to have a user be able to create an account, then link their different learning management system (LMS) accounts to their account, and then be able to view and organize all of their assignments in one place, with some other helpful features as well. **Currently still very much in development.**
+OneLMS is a project, originally developed by a single high school student that aims to make school assignment management across different learning management systems easier. The primary goal is to have a user be able to create an account, then link their different learning management system (LMS) accounts to their account, and then be able to view and organize all of their assignments in one place, with some other helpful features as well. **Currently still very much in development.**
 
 
 ## Setup (primarily for developers)
