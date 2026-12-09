@@ -10,10 +10,10 @@ OneLMS is a project, originally developed by a single high school student that a
 
 1. After cloning the repository, make sure the required packages are installed in a python virtual environment from the *requirements.txt* file:
 ```
-$ cd <onelms-parent-dir-path>
-$ python -m venv .venv
-$ source ./.venv/bin/activate
-$ pip install -r requirements.txt
+cd <onelms-repo-dir-path>
+python -m venv .venv
+source ./.venv/bin/activate
+pip install -r requirements.txt
 ```
 2. Run Website:
     * For Developer Site (currently only one implemented):

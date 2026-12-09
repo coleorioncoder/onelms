@@ -136,8 +136,6 @@ def syncGoogleData(request: HttpRequest):
     print("===================================")
     print("Google classroom courses:", courses)
 
-    print(datetime.now())
-
     curr_class_ids = []
     curr_assignment_ids = []
     for gclassroom_course in courses:
@@ -210,12 +208,13 @@ def syncGoogleData(request: HttpRequest):
                 )
             classroom_assignment.save()
 
+    # check if there are any leftover assignments from the current lms integration in the database that are no longer there in the source lms, and if there are, remove them from the database
     for assignment in Assignment.objects.filter(user=request.user, lms=lms_integration):
         if assignment.assignment_id not in curr_assignment_ids:
             assignment.delete()
 
 
-
+    # check if there are any leftover courses from the current lms integration registered in the database that aren't in the source lms anymore, and if there are, remove them from the database
     for user_course in UserClass.objects.filter(user=request.user, lms=lms_integration):
         if user_course.class_id not in curr_class_ids:
             print("Deleting UserClass", user_course)
@@ -224,7 +223,7 @@ def syncGoogleData(request: HttpRequest):
 
 
         
-
+    # redirect the user to the dashboard if this view was visited from a url
     return HttpResponseRedirect("/dashboard/")
 
 def defaultGoogleLoginRedirect(request):

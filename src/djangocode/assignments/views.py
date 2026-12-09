@@ -6,6 +6,8 @@ from zoneinfo import ZoneInfo
 from .models import Assignment
 
 # Create your views here.
+
+# handle a user request to add an assignment from somewhere other than a linked LMS
 def addAssignment(request : HttpRequest):
     # newAssignmentName = ""
     if request.method == "POST":

@@ -12,6 +12,8 @@ User = get_user_model()
 from onelms_app import views
 
 # Create your views here.
+
+# account login page view / renderer
 def loginPage(request):
     print(request.user)
     if request.user.is_authenticated:
@@ -20,11 +22,13 @@ def loginPage(request):
         template = loader.get_template('accounts/login.html')
         return HttpResponse(template.render(request=request))
 
+# account sign up page view / renderer
 def signupPage(request):
     template = loader.get_template('accounts/signup.html')
     return HttpResponse(template.render(request=request))
 
 
+# handle a user login request
 def onLogin(request):
     username = request.POST["username"]
     password = request.POST["password"]
@@ -35,6 +39,7 @@ def onLogin(request):
     else:
         return render(request, "accounts/login.html", {"login_failed":True})
 
+# handle a user signup request
 def onSignup(request):
     username = request.POST["username"]
     password = request.POST["password"]
@@ -49,6 +54,7 @@ def onSignup(request):
         login(request, newUser)
         return HttpResponseRedirect("/dashboard")
 
+# handle when a user signs out
 def logoutPage(request):
     logout(request)
     return HttpResponseRedirect("/")

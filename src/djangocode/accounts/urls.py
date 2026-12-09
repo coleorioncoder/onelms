@@ -3,6 +3,7 @@ from django.urls import path
 
 from . import views
 
+# define account url paths
 urlpatterns = [
     path("login/", views.loginPage, name="login_page"),
     path("signup/", views.signupPage, name="signup_page"),
