@@ -146,6 +146,7 @@ SOCIALACCOUNT_PROVIDERS = {
         #     'secret': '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',
         #     'key': 'AIzaSyBNV_NQtZUZe2qL6Hqa91cMBngLZnZH6Qc'
         # },
+        # oauth client id and secret no longer valid, these will not work
         'OAUTH_PKCE_ENABLED': True,
     }
 }
