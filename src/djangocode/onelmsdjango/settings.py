@@ -11,11 +11,13 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
+load_dotenv()
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -147,6 +149,11 @@ SOCIALACCOUNT_PROVIDERS = {
         #     'key': 'AIzaSyBNV_NQtZUZe2qL6Hqa91cMBngLZnZH6Qc'
         # },
         # oauth client id and secret no longer valid, these will not work
+        'APP': {
+            'client_id': os.getenv("ONELMS_OAUTH2_CLIENT_ID"),
+            'secret': os.getenv("ONELMS_OAUTH2_CLIENT_SECRET"),
+            'key': ""
+        },
         'OAUTH_PKCE_ENABLED': True,
     }
 }
