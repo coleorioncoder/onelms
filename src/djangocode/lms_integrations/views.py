@@ -17,7 +17,7 @@ import tzlocal
 from django.conf import settings
 
 
-# CLIENT_SECRETS_FILE = settings.BASE_DIR / "client_secret_1094650775752-i1a3aofqfos7p6f25j9q0gltfk7rbbi0.apps.googleusercontent.com.json"
+CLIENT_SECRETS_FILE = settings.BASE_DIR / "client_secret_1094650775752-i1a3aofqfos7p6f25j9q0gltfk7rbbi0.apps.googleusercontent.com.json"
 SCOPES = [
     'https://www.googleapis.com/auth/classroom.courses.readonly',
     'https://www.googleapis.com/auth/classroom.coursework.me.readonly',
