@@ -137,7 +137,7 @@ def syncGoogleData(request: HttpRequest):
     print("Google classroom courses:", courses)
 
     curr_class_ids = []
-    curr_assignment_ids = []
+    curr_assignment_ids = [""]
     for gclassroom_course in courses:
         curr_class_ids.append(gclassroom_course['id'])
         user_course = None

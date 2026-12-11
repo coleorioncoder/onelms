@@ -4,6 +4,7 @@ from datetime import datetime, date, timezone
 from zoneinfo import ZoneInfo
 
 from .models import Assignment
+from onelms_app.models import UserClass
 
 # Create your views here.
 
@@ -18,6 +19,8 @@ def addAssignment(request : HttpRequest):
         # print(newAssignmentName, newAssignmentDueDate.astimezone(timezone.utc), newAssignmentPoints)
         # newAssignmentDueDate = 
         newAssignment = Assignment(user=request.user, name=newAssignmentName, due_date=newAssignmentDueDate, points=newAssignmentPoints)
+        # if request.POST["course"] != "":
+        #     newAssignment.user_class = UserClass.objects.get(class_id=request.POST["course"])
         newAssignment.save()
         
 

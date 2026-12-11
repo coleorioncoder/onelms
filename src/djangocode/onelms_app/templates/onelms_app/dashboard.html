@@ -99,6 +99,7 @@
                     <thead>
                         <tr>
                             <th>Name</th>
+                            <th>Course</th>
                             <th>Due Date</th>
                             <th>Points</th> 
                         </tr>
@@ -120,6 +121,9 @@
                                 <!-- {% endif %} -->
                             </td>
                             <td>
+                                {{ assignment.user_class.name }}
+                            </td>
+                            <td>
                                 <time class="utc-time" datetime="{{ assignment.due_date.isoformat }}">
                                     {{ assignment.due_date|localtime }}
                                 </time>
@@ -136,6 +140,14 @@
                             <input type="hidden" name="usertz" class="user-tz">
                             <tr class="add-assignment-table-row">
                                 <td><input name="name" id="new-assignment-name" type="text" placeholder="Assignment Name" required></td>
+                                <td>
+                                    <select name="course">
+                                        <option value="">--select a course--</option>
+                                        <!-- {% for course in user_classes.all %} -->
+                                            <option value="{{ course.class_id }}">{{ course.name }}</option>
+                                        <!-- {% endfor %} -->
+                                    </select>
+                                </td>
                                 <td><input name="due_date" id="new-assignment-due-date" type="datetime-local" placeholder="Date Due"></td>
                                 <td><input name="points" id="new-assignment-points" type="number" placeholder="Amount of Points"></td>
                             </tr>
